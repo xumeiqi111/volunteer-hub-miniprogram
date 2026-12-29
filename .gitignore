@@ -1,0 +1,12 @@
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+project.private.config.json
+node_modules/
+miniprogram_npm/
+cloudfunctions/*/node_modules/
+*.zip
+.DS_Store
+Thumbs.db
