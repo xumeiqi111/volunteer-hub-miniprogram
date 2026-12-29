@@ -1,0 +1,2 @@
+<!-- components/count-up/count-up.wxml -->
+<view class="cu-wrap"><text class="cu-num">{{display}}</text><text class="cu-suffix" wx:if="{{suffix}}">{{suffix}}</text></view>

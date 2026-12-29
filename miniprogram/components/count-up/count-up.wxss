@@ -1,0 +1,4 @@
+/* components/count-up/count-up.wxss */
+.cu-wrap { display: inline-flex; align-items: baseline; }
+.cu-num { font-size: inherit; font-weight: inherit; font-variant-numeric: tabular-nums; }
+.cu-suffix { font-size: 24rpx; color: var(--color-text-2, #5C5C5C); margin-left: 4rpx; }

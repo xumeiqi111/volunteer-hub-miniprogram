@@ -1,0 +1,23 @@
+<!-- components/confirm-sheet/confirm-sheet.wxml -->
+<view class="cs-root" wx:if="{{show}}">
+  <view class="cs-mask" bindtap="onCancel" catchtouchmove="noop"></view>
+  <view class="cs-panel" catchtouchmove="noop">
+    <view class="cs-title">{{title}}</view>
+    <view class="cs-desc" wx:if="{{desc}}">{{desc}}</view>
+    <view class="cs-summary" wx:if="{{summary.length > 0}}">
+      <view class="cs-sum-row" wx:for="{{summary}}" wx:key="label">
+        <text class="cs-sum-label">{{item.label}}</text>
+        <text class="cs-sum-value">{{item.value}}</text>
+      </view>
+    </view>
+    <view class="cs-actions">
+      <button class="cs-btn cs-btn-cancel" bindtap="onCancel">{{cancelText}}</button>
+      <button
+        class="cs-btn {{danger ? 'cs-btn-danger' : 'cs-btn-primary'}}"
+        bindtap="onConfirm"
+        loading="{{loading}}"
+      >{{confirmText}}</button>
+    </view>
+    <view class="cs-safe"></view>
+  </view>
+</view>

@@ -1,0 +1,10 @@
+<!-- components/tag-picker/tag-picker.wxml -->
+<view class="tp-wrap {{isShaking ? 'shake' : ''}}">
+  <view
+    class="tp-tag {{item.selected ? 'tp-active' : ''}}"
+    wx:for="{{_list}}"
+    wx:key="id"
+    bindtap="toggleTag"
+    data-index="{{index}}"
+  >{{item.name}}</view>
+</view>

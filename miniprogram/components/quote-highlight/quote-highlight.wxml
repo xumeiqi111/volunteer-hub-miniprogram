@@ -1,0 +1,8 @@
+<!-- components/quote-highlight/quote-highlight.wxml -->
+<view class="qh-wrap">
+  <block wx:if="{{active && verified}}">
+    <text class="qh-text">{{before}}</text><text class="qh-hit">{{hit}}</text><text class="qh-text">{{after}}</text>
+  </block>
+  <text class="qh-text" wx:else>{{text}}</text>
+  <view class="qh-warn" wx:if="{{active && !verified && quote}}">该理由未取到原文引用</view>
+</view>

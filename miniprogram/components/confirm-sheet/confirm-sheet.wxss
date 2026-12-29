@@ -1,0 +1,44 @@
+/* components/confirm-sheet/confirm-sheet.wxss */
+.cs-root { position: fixed; inset: 0; z-index: 1100; }
+.cs-mask {
+  position: absolute; inset: 0;
+  background: rgba(0, 0, 0, .4);
+  animation: cs-fade 180ms ease-out;
+}
+.cs-panel {
+  position: absolute; left: 0; right: 0; bottom: 0;
+  background: var(--color-card, #fff);
+  border-radius: var(--radius-card, 16rpx) var(--radius-card, 16rpx) 0 0;
+  padding: 32rpx 32rpx 0;
+  animation: cs-up 200ms ease-out;
+}
+.cs-title { font-size: 36rpx; font-weight: 600; color: var(--color-text-1, #1A1A1A); }
+.cs-desc { font-size: 28rpx; color: var(--color-text-2, #5C5C5C); margin-top: 16rpx; line-height: 1.6; }
+.cs-summary {
+  margin-top: 24rpx;
+  background: var(--color-bg, #F6F9F8);
+  border-radius: 12rpx;
+  padding: 8rpx 24rpx;
+}
+.cs-sum-row {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 16rpx 0;
+  font-size: 28rpx;
+  border-bottom: 1rpx solid var(--color-line, #E8EEEC);
+}
+.cs-sum-row:last-child { border-bottom: none; }
+.cs-sum-label { color: var(--color-text-2, #5C5C5C); }
+.cs-sum-value { color: var(--color-text-1, #1A1A1A); font-weight: 500; }
+.cs-actions { display: flex; gap: 16rpx; margin-top: 32rpx; }
+.cs-btn {
+  flex: 1; height: 88rpx; line-height: 88rpx;
+  border-radius: 12rpx; font-size: 32rpx; font-weight: 500;
+  border: none; padding: 0;
+}
+.cs-btn::after { border: none; }
+.cs-btn-cancel { background: var(--color-bg, #F6F9F8); color: var(--color-text-2, #5C5C5C); }
+.cs-btn-primary { background: var(--color-primary, #2F9E8F); color: #fff; }
+.cs-btn-danger { background: var(--color-danger, #C0594E); color: #fff; }
+.cs-safe { height: calc(24rpx + env(safe-area-inset-bottom)); }
+@keyframes cs-up { from { transform: translateY(100%); } to { transform: translateY(0); } }
+@keyframes cs-fade { from { opacity: 0; } to { opacity: 1; } }

@@ -1,0 +1,21 @@
+<!-- components/swipe-row/swipe-row.wxml -->
+<view class="sw-root">
+  <!-- 右侧操作区（透出层） -->
+  <view class="sw-actions"><slot name="actions"></slot></view>
+  <!-- 主内容层：盖在操作区上方，左滑透出 -->
+  <view
+    class="sw-main"
+    style="transform: translateX({{offsetX}}px); transition: {{dragging ? 'none' : 'transform 220ms ease-out'}}"
+    bindtouchstart="onTouchStart"
+    bindtouchmove="onTouchMove"
+    bindtouchend="onTouchEnd"
+    bindtouchcancel="onTouchEnd"
+  >
+    <slot></slot>
+    <!-- 左滑物理暗示：右边缘极淡渐变 + 微小左箭头，借鉴 iOS 邮件列表。滑开即淡出，多选禁用时隐藏 -->
+    <view class="sw-hint {{showHint ? '' : 'sw-hint-hidden'}}" wx:if="{{hint}}" aria-hidden="true">
+      <view class="sw-hint-fade"></view>
+      <view class="sw-hint-chevron"></view>
+    </view>
+  </view>
+</view>

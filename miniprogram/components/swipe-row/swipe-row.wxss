@@ -1,0 +1,51 @@
+/* components/swipe-row/swipe-row.wxss */
+.sw-root {
+  position: relative;
+  overflow: hidden;
+}
+.sw-actions {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: stretch;
+}
+.sw-main {
+  position: relative;
+  z-index: 1;
+  background: var(--color-card, #fff);
+  will-change: transform;
+}
+
+/* 左滑物理暗示：静态时可见，滑动中淡出，不抢内容注意力 */
+.sw-hint {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 64rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  opacity: .7;
+  transition: opacity 200ms ease;
+}
+.sw-hint-hidden { opacity: 0; }
+.sw-hint-fade {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 64rpx;
+  background: linear-gradient(90deg, rgba(255,255,255,0), rgba(232,238,236,.72));
+}
+.sw-hint-chevron {
+  position: relative;
+  width: 14rpx;
+  height: 14rpx;
+  border-left: 2rpx solid var(--color-line-strong, #D8E2DF);
+  border-bottom: 2rpx solid var(--color-line-strong, #D8E2DF);
+  transform: rotate(45deg);
+}

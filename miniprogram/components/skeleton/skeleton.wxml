@@ -1,0 +1,7 @@
+<view class="skeleton-list">
+  <view class="skeleton-card" wx:for="{{3}}" wx:key="*this">
+    <view class="skeleton-title"></view>
+    <view class="skeleton-line"></view>
+    <view class="skeleton-line short"></view>
+  </view>
+</view>

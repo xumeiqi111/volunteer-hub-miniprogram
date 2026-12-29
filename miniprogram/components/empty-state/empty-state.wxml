@@ -1,0 +1,7 @@
+<!-- components/empty-state · 定稿-空态页视觉（统一空态语言：善意树苗） -->
+<view class="empty-wrap {{compact ? 'empty-compact' : ''}}">
+  <image class="empty-art" src="/assets/illu/illu-empty-sapling.jpg" mode="widthFix" aria-hidden="true" />
+  <view class="empty-title">{{title}}</view>
+  <view class="empty-desc" wx:if="{{desc}}">{{desc}}</view>
+  <view class="empty-btn" wx:if="{{btnText}}" hover-class="press" bindtap="onAction">{{btnText}}</view>
+</view>

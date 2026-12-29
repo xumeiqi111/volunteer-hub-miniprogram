@@ -1,0 +1,21 @@
+<!-- components/bottom-sheet/bottom-sheet.wxml -->
+<view class="bs-root" wx:if="{{show}}">
+  <!-- 遮罩：点击关闭 -->
+  <view class="bs-mask" bindtap="onMaskTap" catchtouchmove="noop"></view>
+  <!-- 弹层主体：上滑进入 + 下拉关闭 -->
+  <view
+    class="bs-body"
+    style="transform: translateY({{translateY}}px); transition: {{dragging ? 'none' : 'transform 200ms ease-out'}}"
+    catchtouchmove="noop"
+    bindtouchstart="onTouchStart"
+    bindtouchmove="onTouchMove"
+    bindtouchend="onTouchEnd"
+  >
+    <view class="bs-handle"></view>
+    <view class="bs-title" wx:if="{{title}}">{{title}}</view>
+    <scroll-view class="bs-scroll" scroll-y catchtouchmove="noop">
+      <slot></slot>
+    </scroll-view>
+    <view class="bs-safe"></view>
+  </view>
+</view>
