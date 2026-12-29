@@ -1,0 +1,60 @@
+{
+  "pages": [
+    "pages/common/login/login",
+    "pages/manager/activity-list/activity-list",
+    "pages/manager/activity-detail/activity-detail",
+    "pages/manager/confirm/confirm",
+    "pages/manager/match/match",
+    "pages/volunteer/signup/signup",
+    "pages/volunteer/apply-success/apply-success",
+    "pages/volunteer/enroll-detail/enroll-detail",
+    "pages/volunteer/profile/profile",
+    "pages/common/role-switch/role-switch",
+    "pages/common/profile-home/profile-home",
+    "pages/manager/activity-create/activity-create",
+    "pages/manager/attendance/attendance",
+    "pages/volunteer/my-signups/my-signups"
+  ],
+  "window": {
+    "backgroundTextStyle": "dark",
+    "navigationBarBackgroundColor": "#F6FAF3",
+    "navigationBarTitleText": "志愿智枢",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#F6FAF3"
+  },
+  "tabBar": {
+    "custom": true,
+    "color": "#D8E8DD",
+    "selectedColor": "#FFFFFF",
+    "backgroundColor": "#1F5B3D",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/manager/activity-list/activity-list",
+        "text": "首页",
+        "iconPath": "assets/tabbar/tab-home-white.png",
+        "selectedIconPath": "assets/tabbar/tab-home-white.png"
+      },
+      {
+        "pagePath": "pages/manager/activity-create/activity-create",
+        "text": "创建志愿",
+        "iconPath": "assets/tabbar/tab-create-white.png",
+        "selectedIconPath": "assets/tabbar/tab-create-white.png"
+      },
+      {
+        "pagePath": "pages/volunteer/my-signups/my-signups",
+        "text": "我的接龙",
+        "iconPath": "assets/tabbar/tab-signups-white.png",
+        "selectedIconPath": "assets/tabbar/tab-signups-white.png"
+      },
+      {
+        "pagePath": "pages/common/profile-home/profile-home",
+        "text": "我的",
+        "iconPath": "assets/tabbar/tab-mine-white.png",
+        "selectedIconPath": "assets/tabbar/tab-mine-white.png"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

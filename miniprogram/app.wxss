@@ -1,0 +1,94 @@
+@import "styles/tokens.wxss";
+
+page {
+  background-color: var(--color-bg);
+  color: var(--color-text-1);
+  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', Helvetica, sans-serif;
+  font-size: 28rpx;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 去掉微信 button 默认伪元素边框——这是按钮视觉"AI味"和点击异常的共同来源 */
+button::after {
+  border: none;
+}
+button {
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  line-height: normal;
+  font-size: inherit;
+}
+button[type="default"] {
+  color: inherit;
+}
+
+/* 通用按压反馈：所有交互元素统一用 .press hover-class */
+.press {
+  opacity: var(--press-opacity);
+}
+
+/* 通用卡片 */
+.card-surface {
+  background: var(--color-card);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+}
+
+/* 通用文字层级 */
+.t-primary { color: var(--color-text-1); }
+.t-secondary { color: var(--color-text-2); }
+.t-tertiary { color: var(--color-text-3); }
+.t-mint { color: var(--color-primary); }
+
+/* 通用小标签 */
+.chip {
+  display: inline-block;
+  padding: 8rpx 20rpx;
+  font-size: 24rpx;
+  color: var(--color-primary);
+  background: var(--color-primary-weak);
+  border-radius: var(--radius-pill);
+}
+
+/* 通用提示条（琥珀） */
+.notice-bar {
+  padding: 16rpx 24rpx;
+  font-size: 26rpx;
+  line-height: 1.5;
+  color: var(--color-accent);
+  background: var(--color-accent-weak);
+  border-radius: var(--radius-sm);
+}
+
+/* 系统状态告知：不用通栏黄底，改成「极细进度条 + 图标 + 文案」的状态卡 */
+.status-notice {
+  margin: var(--space-xs) var(--space-md) var(--space-sm);
+  background: var(--color-card);
+  border: 1rpx solid var(--color-line);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+.sn-track { height: 3rpx; background: var(--color-accent-weak); }
+.sn-fill {
+  width: 42%;
+  height: 100%;
+  background: linear-gradient(90deg, var(--color-accent), rgba(200,145,63,.12));
+  border-radius: 0 var(--radius-pill) var(--radius-pill) 0;
+}
+.sn-body { display: flex; align-items: flex-start; padding: 18rpx 22rpx 20rpx; }
+.sn-icon { position: relative; width: 26rpx; height: 16rpx; flex-shrink: 0; margin: 6rpx 16rpx 0 2rpx; }
+.sn-link { position: absolute; top: 3rpx; width: 11rpx; height: 9rpx; border: 2rpx solid var(--color-accent); border-radius: 3rpx; opacity: .8; }
+.sn-link-a { left: 0; }
+.sn-link-b { right: 0; }
+.sn-slash { position: absolute; left: 12rpx; top: -2rpx; width: 2rpx; height: 20rpx; background: var(--color-accent); transform: rotate(26deg); opacity: .9; }
+.sn-dot { display: none; }
+.sn-copy { flex: 1; min-width: 0; }
+.sn-label { font-size: 25rpx; color: var(--color-accent); font-weight: 600; line-height: 1.4; }
+.sn-desc { font-size: 24rpx; color: var(--color-text-2); line-height: 1.55; margin-top: 4rpx; }
+
+/* 业务进度提醒（非 AI 降级）：同一套版式，图标换成状态圆点 */
+.status-plain .sn-icon { width: 12rpx; height: 12rpx; margin-top: 8rpx; }
+.status-plain .sn-link, .status-plain .sn-slash { display: none; }
+.status-plain .sn-dot { display: block; width: 10rpx; height: 10rpx; border-radius: 50%; background: var(--color-accent); opacity: .75; }
