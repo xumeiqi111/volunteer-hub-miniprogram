@@ -1,0 +1,11 @@
+{
+  "name": "seed-demo",
+  "version": "1.0.0",
+  "description": "演示数据生成器：创建满员与剩1名额两个活动及对应已录用报名记录，只操作带 demoTag 的文档",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "latest"
+  },
+  "author": "",
+  "license": "ISC"
+}

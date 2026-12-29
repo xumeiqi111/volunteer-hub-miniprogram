@@ -1,0 +1,19 @@
+{
+  "name": "api",
+  "version": "1.0.0",
+  "description": "志愿智枢单入口云函数：按 event.action 分发，订阅链路 + 活动/档案/申请域 + 录用/考勤/时长补录 + Agent（匹配/追踪/复盘/文案）与 LLM 自检",
+  "main": "index.js",
+  "scripts": {
+    "test": "node test.js && node test-e1e2.js",
+    "test:e3": "node test-e3.js",
+    "test:e4": "node test-e4.js",
+    "test:f": "node test-f.js",
+    "test:journey": "node test-journey.js",
+    "test:all": "node test.js && node test-e1e2.js && node test-e3.js && node test-e4.js && node test-f.js && node test-journey.js"
+  },
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "wx-server-sdk": "latest"
+  }
+}
