@@ -1,0 +1,16 @@
+/* pages/common/role-switch/role-switch.wxss */
+.page-container { min-height: 100vh; padding: var(--space-md); background: var(--color-bg); }
+.hint { font-size: 24rpx; color: var(--color-accent); background: var(--color-accent-weak); border-radius: var(--radius-sm); padding: 16rpx 22rpx; margin-bottom: var(--space-md); line-height: 1.5; }
+.card { background: var(--color-card); border-radius: var(--radius-card); box-shadow: var(--shadow-card); padding: 36rpx; margin-bottom: var(--space-md); }
+.card-title { font-size: 32rpx; font-weight: 600; color: var(--color-text-1); margin-bottom: var(--space-md); }
+.seg { display: flex; background: var(--color-bg); border-radius: var(--radius-sm); padding: 6rpx; }
+.seg-item { flex: 1; text-align: center; padding: 20rpx 0; font-size: 28rpx; color: var(--color-text-2); border-radius: var(--radius-sm); transition: all 150ms; }
+.seg-active { background: var(--color-card); color: var(--color-primary); font-weight: 600; box-shadow: var(--shadow-card); }
+.seg-desc { font-size: 24rpx; color: var(--color-text-3); margin-top: var(--space-sm); line-height: 1.5; }
+.user-chips { display: flex; flex-wrap: wrap; gap: 16rpx; }
+.user-chip { padding: 14rpx 22rpx; font-size: 26rpx; color: var(--color-text-2); background: var(--color-bg); border: 1rpx solid #E3EDE5; border-radius: 999rpx; }
+.user-chip-active { color: #fff; background: var(--color-primary); border-color: var(--color-primary); font-weight: 600; }
+.switch-row { display: flex; align-items: center; justify-content: space-between; }
+.switch-name { font-size: 28rpx; color: var(--color-text-1); }
+.switch-desc { font-size: 24rpx; color: var(--color-text-3); margin-top: var(--space-xs); }
+.btn-reset { background: var(--color-bg); color: var(--color-text-2); font-size: 28rpx; border-radius: var(--radius-sm); }

@@ -1,0 +1,92 @@
+<!-- pages/manager/attendance/attendance.wxml · 定稿-考勤看板 v2（视觉层重构 · 数字全部派生） -->
+<view class="page-container">
+  <view class="deco-layer" aria-hidden="true">
+    <image class="deco-footer" src="/assets/deco/deco-attendance-footer-clean.jpg" mode="widthFix" />
+  </view>
+  <view class="content-layer">
+    <view class="hero-wrap">
+      <image class="hero-art" src="/assets/deco/hero-attendance.jpg" mode="widthFix" aria-hidden="true" />
+      <!-- 覆盖整图里烧死的示意日期，显示当前日期 -->
+      <view class="date-cover">{{today}}</view>
+    </view>
+
+    <block wx:if="{{pageState === 'loading'}}">
+      <view class="sk-row" wx:for="{{5}}" wx:key="*this"><view class="sk-block"></view></view>
+    </block>
+    <view class="err-box" wx:elif="{{pageState === 'error'}}">
+      <view>加载失败</view><view class="err-retry" hover-class="press" bindtap="fetchData">重试</view>
+    </view>
+
+    <block wx:else>
+      <!-- 统计白卡：已到 / 未到 / 出勤率，全部从 list 派生 -->
+      <view class="stat-card">
+        <view class="sc-left">
+          <view class="ring-wrap">
+            <image class="ring-art" src="/assets/deco/quota-ring-clean.jpg" mode="widthFix" aria-hidden="true" />
+            <view class="ring-label">已到</view>
+            <view class="ring-num">{{markedCount}}</view>
+          </view>
+        </view>
+        <view class="sc-right">
+          <view class="sc-leaf"></view>
+          <view class="sc-missing-label">未到</view>
+          <view class="sc-missing">{{unmarkedCount}}</view>
+        </view>
+        <view class="sc-track"><view class="sc-fill" style="width: {{rate}}%"></view></view>
+        <view class="sc-foot"><text>出勤率 {{rate}}%</text><text>还有 {{unmarkedCount}} 人未到</text></view>
+      </view>
+
+      <!-- 未授权提醒提示 -->
+      <view class="auth-notice" wx:if="{{unauthorizedCount > 0}}" hover-class="press" bindtap="prepareSend">
+        <view class="an-icon">♪</view>
+        <view class="an-text">{{unauthorizedCount}} 人未授权提醒，将转人工</view>
+        <view class="an-arrow">›</view>
+      </view>
+
+      <view class="list-head"><view class="list-title">今日名单</view><view class="list-total">共 {{total}} 人</view></view>
+      <view class="list-wrap">
+        <view class="att-row {{item.marked ? 'att-marked' : ''}}" wx:for="{{list}}" wx:key="signupId" data-index="{{index}}" bindtap="toggleMark" hover-class="att-hover">
+          <view class="check {{item.marked ? 'checked' : ''}}">{{item.marked ? '✓' : ''}}</view>
+          <image class="att-avatar" wx:if="{{item.avatar}}" src="{{item.avatar}}" mode="aspectFill" aria-hidden="true" />
+          <view class="att-avatar att-avatar-fallback" wx:else>{{item.initial}}</view>
+          <view class="att-info">
+            <view class="att-name">{{item.name}}</view>
+            <view class="att-tag">{{item.tag || '志愿者'}}</view>
+          </view>
+          <view class="att-time" wx:if="{{item.marked}}">{{item.time}}</view>
+          <view class="att-time att-time-miss" wx:else>未签到</view>
+        </view>
+      </view>
+      <empty-state wx:if="{{list.length === 0}}" compact title="尚未有人到场" desc="勾选已到场的志愿者后可发送签退提醒" />
+    </block>
+
+    <!-- 吸底发送按钮 -->
+    <view class="bottom-bar">
+      <view class="send-btn {{markedCount === 0 ? 'send-disabled' : ''}}" hover-class="press" bindtap="prepareSend">➤ 发送签退提醒 →</view>
+    </view>
+  </view>
+
+  <!-- 预检弹层（交互保留） -->
+  <view class="mask" wx:if="{{showPreview}}" bindtap="closePreview" catchtouchmove="noop"></view>
+  <view class="preview-panel" wx:if="{{showPreview}}" catchtouchmove="noop">
+    <view class="panel-title">发送预检</view>
+    <view class="panel-row"><text>可发送</text><text class="ok">{{preview.sendable}} 人</text></view>
+    <view class="panel-row"><text>转人工</text><text class="warn">{{preview.manual}} 人</text></view>
+    <view class="manual-list" wx:if="{{preview.manualList.length}}">
+      <view class="manual-item" wx:for="{{preview.manualList}}" wx:key="name">{{item.name}} — {{item.reason}}</view>
+    </view>
+    <view class="copy-manual" bindtap="copyManual">复制人工提醒话术</view>
+    <view class="panel-actions">
+      <view class="panel-cancel" bindtap="closePreview">取消</view>
+      <view class="panel-confirm" bindtap="confirmSend">确认发送 {{preview.sendable}} 人</view>
+    </view>
+  </view>
+
+  <!-- 结果弹窗 -->
+  <view class="mask" wx:if="{{showResult}}" catchtouchmove="noop"></view>
+  <view class="result-panel" wx:if="{{showResult}}">
+    <view class="result-title">发送完成</view>
+    <view class="result-row">成功 {{result.sent}} 人 · 失败 {{result.failed}} 人 · 待人工 {{result.manual}} 人</view>
+    <view class="result-close" bindtap="closeResult">知道了</view>
+  </view>
+</view>

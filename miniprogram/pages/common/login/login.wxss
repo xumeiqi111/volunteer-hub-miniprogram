@@ -1,0 +1,61 @@
+/* pages/common/login/login.wxss · 定稿-登录页（最大程度还原设计稿） */
+.page-container {
+  position: relative; min-height: 100vh; background: var(--color-bg); overflow: hidden;
+}
+/* 顶部整图：书法标题 + 地球 + slogan，宽度撑满，与设计稿同宽比 */
+.hero-art { display: block; width: 100%; pointer-events: none; }
+
+.form-area { position: relative; z-index: 10; padding: 8rpx 56rpx 0; }
+.input-card {
+  display: flex; align-items: center; gap: 18rpx;
+  background: #fff; border-radius: 28rpx; padding: 26rpx 30rpx;
+  margin-bottom: 26rpx; box-shadow: 0 10rpx 30rpx rgba(76,175,109,.10);
+}
+.leaf-badge { width: 58rpx; flex: none; pointer-events: none; }
+.ic-field { flex: 1; display: flex; align-items: center; gap: 18rpx; min-width: 0; }
+.ic-type { width: 34rpx; flex: none; pointer-events: none; }
+.ic-user { width: 32rpx; }
+.ic-input { flex: 1; font-size: 30rpx; color: #2E5B3D; min-width: 0; }
+.ic-ph { color: #A8BDAE; }
+
+/* 演示角色切换：叶子风格胶囊，仅 mock 显示 */
+.role-picker { margin-top: 6rpx; }
+.role-hint { text-align: center; font-size: 21rpx; color: #9FB3A5; margin-bottom: 12rpx; }
+.role-track { display: flex; gap: 18rpx; }
+.role-opt {
+  flex: 1; display: flex; align-items: center; justify-content: center; gap: 10rpx;
+  padding: 18rpx 0; border-radius: 999rpx; background: #fff;
+  border: 2rpx solid #DDEBE0; color: #6E8775; font-size: 27rpx; font-weight: 500;
+  box-shadow: 0 6rpx 16rpx rgba(76,175,109,.06);
+}
+.role-ico { width: 30rpx; flex: none; }
+.role-on { background: var(--color-primary); border-color: var(--color-primary); color: #fff; box-shadow: 0 8rpx 20rpx rgba(67,165,104,.25); }
+.role-on .role-ico { filter: brightness(0) invert(1); }
+/* 真实模式身份说明条：与胶囊同尺寸占位，避免切 USE_MOCK=false 后版面塌陷 */
+.identity-note {
+  display: flex; align-items: center; justify-content: center; gap: 10rpx;
+  height: 68rpx; border-radius: 999rpx; background: #fff;
+  border: 2rpx solid #DDEBE0; color: #6E8775; font-size: 27rpx; font-weight: 500;
+  box-shadow: 0 6rpx 16rpx rgba(76,175,109,.06);
+}
+
+/* 进入按钮：设计稿原图（原图按钮占整幅 49% 宽，居中，比输入框卡片窄） */
+.enter-btn { width: 370rpx; margin: 32rpx auto 0; display: block; }
+.enter-btn image { display: block; width: 100%; pointer-events: none; }
+.btn-disabled { opacity: .72; }
+
+/* 协议行 */
+.agree-row { display: flex; align-items: center; justify-content: center; gap: 6rpx; margin-top: 30rpx; font-size: 22rpx; color: #7E9386; }
+.agree-leaf { width: 24rpx; margin-right: 4rpx; }
+.agree-link { color: #3E7C54; text-decoration: underline; }
+.agree-check { position: absolute; right: 40rpx; bottom: 6rpx; width: 30rpx; height: 30rpx; border: 2rpx solid #DDEBE0; border-radius: 8rpx; text-align: center; line-height: 28rpx; color: #fff; font-size: 22rpx; background: #fff; }
+.agree-on { background: var(--color-primary); border-color: var(--color-primary); }
+
+/* 底部森林装饰：fixed 不拦截点击 */
+.deco-layer { position: fixed; left: 0; right: 0; bottom: 0; z-index: 1; pointer-events: none; overflow: hidden; }
+.deco-footer { display: block; width: 100%; opacity: .95; }
+/* 顶缘遮罩：自下而上从透明过渡到页面背景色，盖住切图顶部深绿硬边；高度覆盖原图约前 40px */
+.deco-fade {
+  position: absolute; left: 0; right: 0; top: 0; height: 80rpx; pointer-events: none;
+  background: linear-gradient(to bottom, var(--color-fade-solid) 0%, var(--color-fade-clear) 100%);
+}

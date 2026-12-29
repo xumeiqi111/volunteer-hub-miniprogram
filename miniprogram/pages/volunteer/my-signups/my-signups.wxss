@@ -1,0 +1,51 @@
+/* pages/volunteer/my-signups/my-signups.wxss · 定稿-我的接龙 */
+.page-container {
+  position: relative; min-height: 100vh; background: var(--color-bg);
+  /* 给深绿 tabBar 预留完整空间，避免最后一张卡被挡住 */
+  padding-bottom: calc(150rpx + env(safe-area-inset-bottom));
+  overflow: hidden;
+}
+.deco-layer { position: fixed; left: 0; right: 0; bottom: 0; height: 240rpx; z-index: 1; pointer-events: none; overflow: hidden; }
+.deco-footer { position: absolute; bottom: 0; left: 0; width: 100%; opacity: .9; }
+.content-layer { position: relative; z-index: 10; }
+.hero-art { display: block; width: 100%; pointer-events: none; }
+
+/* 三分组筛选：常驻、可点，触控目标 ≥88rpx */
+.filters { display: flex; gap: 16rpx; padding: 18rpx 32rpx 30rpx; margin-top: -18rpx; position: relative; z-index: 12; }
+.filter {
+  flex: 1; min-height: 88rpx; box-sizing: border-box;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: var(--radius-pill); font-size: 27rpx; color: var(--color-text-2);
+  background: var(--color-card); border: 1rpx solid var(--color-line);
+  box-shadow: 0 4rpx 12rpx rgba(31,91,61,.06);
+}
+.filter-on { color: #fff; background: var(--color-primary); border-color: var(--color-primary); font-weight: 600; box-shadow: 0 6rpx 18rpx rgba(31,91,61,.18); }
+
+.state-box { text-align: center; color: var(--color-text-3); font-size: 28rpx; padding: 80rpx 0; }
+.retry-btn {
+  display: inline-block; margin-top: 20rpx; padding: 16rpx 44rpx;
+  color: #fff; background: var(--color-primary); border-radius: var(--radius-pill); font-size: 27rpx;
+}
+.list-wrap { padding: 0 28rpx; }
+.signup-card { background: var(--color-card); border-radius: 24rpx; padding: 28rpx; margin-bottom: 24rpx; box-shadow: var(--shadow-card-soft); border: 1rpx solid var(--color-line); }
+.card-head { display: flex; align-items: center; justify-content: space-between; }
+.ch-title { font-size: 34rpx; font-weight: 600; color: var(--color-text-1); flex: 1; margin-right: 16rpx; }
+.ch-leaf { flex-shrink: 0; color: var(--color-warm); font-size: 26rpx; background: var(--color-warm-weak); padding: 8rpx 18rpx; border-radius: var(--radius-pill); }
+.leaf-hired { color: var(--color-primary-dark); background: var(--color-primary-soft); }
+.card-time { font-size: 24rpx; color: var(--color-text-2); margin-top: 10rpx; }
+.card-tags { display: flex; gap: 12rpx; margin-top: 14rpx; }
+.tag { font-size: 23rpx; color: var(--color-primary-dark); background: var(--color-primary-soft); padding: 6rpx 18rpx; border-radius: var(--radius-pill); }
+.card-body { display: flex; align-items: center; gap: 16rpx; margin-top: 16rpx; }
+.card-intro { flex: 1; font-size: 26rpx; color: var(--color-text-2); line-height: 1.6; }
+.card-illu { width: 220rpx; flex-shrink: 0; pointer-events: none; }
+.card-foot { display: flex; align-items: center; justify-content: space-between; margin-top: 20rpx; padding-top: 18rpx; border-top: 1rpx solid var(--color-line); }
+.auth-pill { font-size: 23rpx; padding: 8rpx 18rpx; border-radius: var(--radius-pill); }
+.auth-on { color: var(--color-primary-dark); background: var(--color-primary-soft); }
+.auth-off { color: var(--color-warm); background: var(--color-warm-weak); }
+.modify { font-size: 25rpx; color: var(--color-primary); padding: 8rpx 22rpx; border: 1rpx solid var(--color-primary); border-radius: var(--radius-pill); }
+
+/* 已签到历史卡片 */
+.attended-card { padding-bottom: 22rpx; }
+.attended-foot { margin-top: 22rpx; }
+.attended-mark { font-size: 23rpx; color: var(--color-text-3); }
+.slogan { text-align: center; font-size: 23rpx; color: var(--color-text-3); margin-top: 30rpx; }

@@ -1,0 +1,9 @@
+{
+  "navigationBarTitleText": "报名确认",
+  "enablePullDownRefresh": true,
+  "usingComponents": {
+    "swipe-row": "../../../components/swipe-row/swipe-row",
+    "confirm-sheet": "../../../components/confirm-sheet/confirm-sheet",
+    "bottom-sheet": "../../../components/bottom-sheet/bottom-sheet"
+  }
+}

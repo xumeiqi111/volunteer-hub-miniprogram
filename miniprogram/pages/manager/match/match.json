@@ -1,0 +1,8 @@
+{
+  "navigationBarTitleText": "AI 录用建议",
+  "usingComponents": {
+    "count-up": "../../../components/count-up/count-up",
+    "quote-highlight": "../../../components/quote-highlight/quote-highlight",
+    "empty-state": "/components/empty-state/empty-state"
+  }
+}

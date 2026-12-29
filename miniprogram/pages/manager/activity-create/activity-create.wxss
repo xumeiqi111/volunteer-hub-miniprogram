@@ -1,0 +1,70 @@
+/* pages/manager/activity-create/activity-create.wxss · 定稿-创建活动 v2（视觉层重构 · 逻辑层冻结） */
+.page-container {
+  min-height: 100vh; background: var(--color-bg);
+  /* tabBar 112rpx + 固定操作栏约 110rpx + 余量 */
+  padding-bottom: calc(280rpx + env(safe-area-inset-bottom));
+}
+/* 自定义导航栏：与标题同一行的返回入口（原生 navigationBar 不支持 tabBar 页返回，故自绘） */
+.custom-nav { position: relative; z-index: 20; background: #F6FAF3; }
+.cn-row { position: relative; height: 88rpx; display: flex; align-items: center; justify-content: center; }
+.cn-title { font-size: 32rpx; font-weight: 600; color: #254D36; }
+.cn-back { position: absolute; left: 12rpx; top: 0; width: 88rpx; height: 88rpx; display: flex; align-items: center; justify-content: center; }
+.cn-arrow { width: 20rpx; height: 20rpx; border-left: 4rpx solid #254D36; border-bottom: 4rpx solid #254D36; transform: rotate(45deg); }
+
+.hero-wrap { position: relative; }
+.hero-art { display: block; width: 100%; pointer-events: none; }
+
+.form-card { background: var(--color-card); border-radius: 24rpx; box-shadow: var(--shadow-card-soft); border: 1rpx solid var(--color-line); padding: 28rpx 32rpx; margin: 0 28rpx 20rpx; }
+.card-row { display: flex; align-items: center; justify-content: space-between; }
+.field-head { display: flex; align-items: center; gap: 14rpx; margin-bottom: 22rpx; }
+.fh-ico { width: 44rpx; height: 44rpx; border-radius: 14rpx; background: var(--color-primary); flex-shrink: 0; position: relative; }
+.fh-ico::after { content: ''; position: absolute; inset: 13rpx; background: #fff; border-radius: 4rpx; }
+.ico-edit::after { border-radius: 2rpx; transform: rotate(35deg); }
+.ico-people::after { border-radius: 50% 50% 6rpx 6rpx; }
+.ico-list::after { border-radius: 2rpx; }
+.ico-tags::after { border-radius: 50%; }
+.ico-person::after { border-radius: 50%; }
+.ico-clock::after { border-radius: 50%; }
+.ico-note::after { border-radius: 2rpx; }
+.fh-title { font-size: 31rpx; font-weight: 600; color: var(--color-text-1); }
+.input-box { background: var(--color-primary-soft); padding: 24rpx 26rpx; border-radius: 14rpx; font-size: 28rpx; color: var(--color-text-1); }
+.field-error { font-size: 24rpx; color: var(--color-danger); margin-top: 12rpx; }
+.stepper { display: flex; align-items: center; gap: 20rpx; }
+.step-btn { width: 68rpx; height: 68rpx; line-height: 64rpx; text-align: center; font-size: 42rpx; background: var(--color-card); border: 2rpx solid var(--color-line); border-radius: 50%; color: var(--color-primary); }
+.step-value { min-width: 70rpx; text-align: center; font-size: 40rpx; font-weight: 600; color: var(--color-text-1); font-variant-numeric: tabular-nums; }
+.textarea-box { width: 100%; height: 190rpx; background: var(--color-primary-soft); padding: 24rpx 26rpx; border-radius: 14rpx; font-size: 28rpx; box-sizing: border-box; line-height: 1.6; }
+.textarea-box.small { height: 130rpx; }
+.word-count { text-align: right; font-size: 23rpx; color: var(--color-text-3); margin-top: 10rpx; }
+.btn-polish { margin-top: 16rpx; background: var(--color-primary-soft); color: var(--color-primary-dark); font-size: 25rpx; border-radius: var(--radius-pill); }
+.req-chips { display: flex; flex-wrap: wrap; gap: 16rpx; }
+.req-chip { padding: 16rpx 34rpx; font-size: 26rpx; color: var(--color-text-2); background: var(--color-primary-soft); border-radius: var(--radius-pill); border: 2rpx solid transparent; }
+.req-on { color: #fff; background: var(--color-primary); font-weight: 600; }
+.age-row { display: flex; align-items: center; gap: 16rpx; width: 100%; }
+.age-row .input-box { flex: 1; min-width: 0; }
+.age-sep { font-size: 26rpx; color: var(--color-text-3); }
+
+/* v1.7：集合时间 / 时长 / 地点 */
+.time-row { display: flex; align-items: center; gap: 16rpx; width: 100%; }
+.time-row picker { flex: 1; min-width: 0; }
+.pick-box {
+  background: var(--color-primary-soft);
+  padding: 24rpx 26rpx;
+  border-radius: 14rpx;
+  font-size: 28rpx;
+  color: var(--color-text-1);
+  text-align: center;
+}
+.duration-input { width: 220rpx; text-align: center; }
+/* ⛔ 勿删：创建页是 tab 页，操作栏必须停在深绿 tabBar 上方；回到 bottom:0 会与导航重叠 */
+.bottom-bar {
+  position: fixed; left: 0; right: 0;
+  bottom: calc(112rpx + env(safe-area-inset-bottom));
+  z-index: 950; display: flex; gap: 16rpx;
+  padding: 16rpx 28rpx;
+  background: var(--color-card);
+  box-shadow: 0 -4rpx 20rpx rgba(76,175,109,.1);
+}
+.btn-back { display: flex; align-items: center; justify-content: center; height: 88rpx; box-sizing: border-box; padding: 0 40rpx; text-align: center; font-size: 29rpx; line-height: 1; color: var(--color-text-2); background: var(--color-primary-soft); border-radius: var(--radius-pill); }
+.btn-submit { flex: 1; display: flex; align-items: center; justify-content: center; height: 88rpx; box-sizing: border-box; padding: 0; line-height: 1; background: var(--color-primary); color: #fff; font-size: 32rpx; font-weight: 600; border-radius: var(--radius-pill); box-shadow: 0 8rpx 20rpx rgba(67,165,104,.25); }
+.btn-submit-label { line-height: 1; }
+button.btn-submit::after { border: none; }

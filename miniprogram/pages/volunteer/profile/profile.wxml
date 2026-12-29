@@ -1,0 +1,103 @@
+<!-- pages/volunteer/profile/profile.wxml · 定稿-我的信息 v2（视觉层重构 · 逻辑层冻结） -->
+<!-- 管理者 / 志愿者共用同一档案页：表单字段一致，profile.* 仅按登录态 openid 读写本人 -->
+<view class="page-container">
+  <view class="deco-layer" aria-hidden="true">
+    <image class="deco-footer" src="/assets/deco/deco-plants-side.png" mode="widthFix" />
+  </view>
+
+  <view class="content-layer">
+    <!-- 顶部标题整图：我的信息 / 副标题 -->
+    <image class="hero-art" src="/assets/deco/hero-profile.jpg" mode="widthFix" aria-hidden="true" />
+
+    <skeleton wx:if="{{pageState === 'loading'}}" />
+
+    <view class="err-box" wx:elif="{{pageState === 'error'}}">
+      <view class="err-title">信息加载失败</view>
+      <view class="err-desc">网络好像开了小差，请稍后再试</view>
+      <view class="retry" hover-class="press" bindtap="load">重新加载</view>
+    </view>
+
+    <block wx:else>
+      <!-- 完整度提示卡 -->
+      <view class="intro-card">
+        <view class="intro-top">
+          <view class="intro-title">资料完整度 {{completion}}%</view>
+          <view class="pill {{complete ? 'pill-on' : 'pill-off'}}">{{complete ? '可一键报名' : '补全后可一键报名'}}</view>
+        </view>
+        <view class="intro-desc">填一次，之后报名可直接一键填入，不用重复输入。手机号仅用于与 i 志愿报名名单匹配。</view>
+        <view class="progress-line">
+          <view class="progress-fill" style="width: {{completion}}%"></view>
+        </view>
+      </view>
+
+      <!-- 身份信息 -->
+      <view class="form-card">
+        <view class="form-head">
+          <view class="fh-ico ico-user"></view>
+          <view class="fh-head-text">
+            <view class="fh-title">身份信息</view>
+            <view class="fh-desc">带 * 为必填，手机号需与 i 志愿报名时一致</view>
+          </view>
+        </view>
+
+        <view class="section">
+          <view class="field">
+            <view class="label">真实姓名 <text class="required">*</text></view>
+            <input class="input-box" placeholder="请输入真实姓名" value="{{name}}" bindinput="onNameInput" />
+          </view>
+
+          <view class="field">
+            <view class="label">手机号 <text class="required">*</text></view>
+            <input class="input-box" type="number" maxlength="11" placeholder="请填与 i 志愿报名时一致的号码" value="{{phone}}" bindinput="onPhoneInput" />
+          </view>
+
+          <view class="field">
+            <view class="label">性别 <text class="required">*</text></view>
+            <view class="gender-row">
+              <view
+                class="gender-opt {{gender === item ? 'gender-on' : ''}}"
+                wx:for="{{genders}}" wx:key="*this"
+                data-gender="{{item}}" hover-class="press" bindtap="onGenderTap"
+              >{{item}}</view>
+            </view>
+          </view>
+
+          <view class="field">
+            <view class="label">年龄 <text class="required">*</text> <text class="hint">周岁 · 10–100</text></view>
+            <input class="input-box" type="number" maxlength="3" placeholder="例如 21" value="{{age}}" bindinput="onAgeInput" />
+          </view>
+        </view>
+      </view>
+
+      <!-- 能力与自述 -->
+      <view class="form-card">
+        <view class="form-head">
+          <view class="fh-ico ico-leaf"></view>
+          <view class="fh-head-text">
+            <view class="fh-title">能力与自述</view>
+            <view class="fh-desc">选填，用于活动推荐与报名名单筛选</view>
+          </view>
+        </view>
+
+        <view class="section">
+          <view class="field">
+            <view class="label">技能标签 <text class="hint">最多 5 个</text></view>
+            <tag-picker options="{{tagOptions}}" max="{{5}}" bind:change="onTagChange" />
+          </view>
+
+          <view class="field">
+            <view class="label">一句话自述 <text class="hint">≤100 字</text></view>
+            <textarea class="textarea-box" placeholder="例如：经常拍照，也做过班级活动策划" maxlength="100" value="{{selfIntro}}" bindinput="onIntroInput" adjust-position />
+            <view class="word-count {{selfIntro.length >= 90 ? 'text-warning' : ''}}">{{selfIntro.length}}/100</view>
+          </view>
+        </view>
+      </view>
+    </block>
+  </view>
+
+  <!-- 底部操作 -->
+  <view class="bottom-bar" wx:if="{{pageState === 'normal'}}">
+    <view class="btn-ghost" wx:if="{{!isManager}}" hover-class="press" bindtap="goSignup">去报名</view>
+    <view class="btn-primary {{saving ? 'btn-disabled' : ''}}" hover-class="press" bindtap="save">{{saving ? '保存中…' : '保存信息'}}</view>
+  </view>
+</view>

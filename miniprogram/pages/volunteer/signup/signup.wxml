@@ -1,0 +1,138 @@
+<!-- pages/volunteer/signup/signup.wxml · 定稿-接龙提交 v2（视觉层重构 · 逻辑层冻结） -->
+<view class="page-container {{pageState !== 'normal' ? 'state-mode' : ''}}">
+  <!-- 底部烧字切图只属于提交表单态；满员 / 关闭 / 加载失败态一律不渲染，杜绝残留按钮与残留文案 -->
+  <view class="deco-layer" wx:if="{{pageState === 'normal'}}" aria-hidden="true">
+    <image class="deco-footer" src="/assets/deco/deco-signup-footer-clean.jpg" mode="widthFix" />
+  </view>
+  <view class="content-layer">
+    <!-- 顶部书法标题整图：志愿者接龙 / 让善意在林间相遇 / 副标题带 -->
+    <view class="hero-wrap">
+      <image class="hero-art" src="/assets/deco/hero-signup.jpg" mode="widthFix" aria-hidden="true" />
+    </view>
+
+    <view class="state-loading" wx:if="{{pageState === 'loading'}}">正在查看活动…</view>
+
+    <!-- 不可报名态：满员 / 结束 / 加载失败——独立状态页，不复用提交页的任何底部组件 -->
+    <view class="state-page" wx:elif="{{pageState !== 'normal'}}">
+      <view class="state-card">
+        <image class="state-art" src="/assets/illu/illu-empty-sapling.jpg" mode="widthFix" aria-hidden="true" />
+        <view class="state-badge {{pageState === 'full' ? 'badge-warm' : ''}}">{{pageState === 'full' ? '名额已满' : (pageState === 'error' ? '加载失败' : '接龙已结束')}}</view>
+        <view class="state-title">{{pageState === 'full' ? '这次满了，善意还在继续' : (pageState === 'error' ? '暂时没能打开活动' : '这次接龙已经结束')}}</view>
+        <view class="state-desc" wx:if="{{pageState === 'full'}}">「{{activity.title}}」{{activity.capacity}} 个名额已经报满，去看看其他还在招募的活动吧。</view>
+        <view class="state-desc" wx:elif="{{pageState === 'error'}}">网络好像开小差了，稍后再试一次。</view>
+        <view class="state-desc" wx:else>管理者已关闭本次接龙，或报名时间已经截止。</view>
+
+        <view class="state-meta" wx:if="{{activity.title}}">
+          <view class="sm-row"><text class="sm-label">活动</text><text class="sm-value">{{activity.title}}</text></view>
+          <view class="sm-row"><text class="sm-label">时间</text><text class="sm-value">{{activity.dateLabel}} {{activity.timeRangeLabel}}</text></view>
+          <view class="sm-row"><text class="sm-label">地点</text><text class="sm-value">{{activity.locationLabel}}</text></view>
+        </view>
+
+        <view class="state-actions">
+          <view class="btn-primary" wx:if="{{pageState === 'error'}}" hover-class="press" bindtap="onRetry">重新加载</view>
+          <view class="btn-primary" wx:else hover-class="press" bindtap="goOtherActivities">看看其他活动</view>
+        </view>
+      </view>
+      <view class="state-footnote" wx:if="{{pageState === 'full'}}">有人取消录用后名额会释放，可以再回来看看</view>
+    </view>
+    <!-- 提交成功态已迁至 S3b 申请成功页（位次 / 通知意愿 / 撤回），本页 redirectTo 跳转 -->
+
+    <block wx:else>
+      <!-- 三步步骤条：数字关联 step，虚线连接 -->
+      <view class="steps">
+        <view class="step {{step >= 0 ? 'step-on' : ''}}" data-step="0" bindtap="onStepChange">
+          <view class="step-dot">{{step >= 0 ? 1 : ''}}</view><text>身份</text>
+        </view>
+        <view class="step-line"><view class="sl-fill {{step >= 1 ? 'sl-on' : ''}}"></view></view>
+        <view class="step {{step >= 1 ? 'step-on' : ''}}" data-step="1" bindtap="onStepChange">
+          <view class="step-dot {{step < 1 ? 'dot-idle' : ''}}">{{step >= 1 ? 2 : ''}}</view><text>能力</text>
+        </view>
+        <view class="step-line"><view class="sl-fill {{step >= 2 ? 'sl-on' : ''}}"></view></view>
+        <view class="step {{step >= 2 ? 'step-on' : ''}}" data-step="2" bindtap="onStepChange">
+          <view class="step-dot {{step < 2 ? 'dot-idle' : ''}}">{{step >= 2 ? 3 : ''}}</view><text>确认</text>
+        </view>
+      </view>
+
+      <!-- 我的信息：档案完整时一键填入并直接报名 -->
+      <view class="quick-card" wx:if="{{profileReady && profile && pageState === 'normal'}}">
+        <view class="quick-main">
+          <view class="quick-title">已保存我的信息</view>
+          <view class="quick-desc">{{profile.name}} · {{profile.gender}} · {{profile.age}} 岁 · {{profile.phone}}</view>
+        </view>
+        <view class="quick-btn" hover-class="press" bindtap="quickSignup">一键报名</view>
+      </view>
+
+      <!-- swiper 左右滑动切步（交互保留） -->
+      <swiper class="form-swiper" current="{{step}}" bindchange="onSwiperChange" duration="250">
+        <!-- 第 1 步：身份 -->
+        <swiper-item>
+          <view class="form-card">
+            <view class="form-head"><view class="fh-ico ico-user"></view><view><view class="fh-title">你的身份</view><view class="fh-desc">告诉我们你的基本信息</view></view></view>
+            <view class="section">
+              <input class="input-box icon-phone" placeholder="与 i 志愿一致的手机号" type="number" maxlength="11" value="{{phone}}" bindinput="onPhoneInput" disabled="{{skipPhone}}" />
+              <input class="input-box icon-user" placeholder="你的姓名" value="{{name}}" bindinput="onNameInput" />
+              <view class="skip-row" bindtap="onSkipPhone">
+                <view class="checkbox {{skipPhone ? 'checked' : ''}}">{{skipPhone ? '✓' : ''}}</view>
+                <view class="skip-label">暂不填手机号（注：自助报名须填手机号）</view>
+              </view>
+            </view>
+          </view>
+          <view class="form-card">
+            <view class="form-head"><view class="fh-ico ico-person"></view><view><view class="fh-title">补充信息</view><view class="fh-desc">性别与年龄用于核对活动要求</view></view></view>
+            <view class="section">
+              <view class="gender-row">
+                <view class="gender-opt {{gender === item ? 'gender-on' : ''}}" wx:for="{{genders}}" wx:key="*this" data-gender="{{item}}" hover-class="press" bindtap="onGenderTap">{{item}}</view>
+              </view>
+              <input class="input-box" type="number" maxlength="3" placeholder="你的年龄（周岁）" value="{{age}}" bindinput="onAgeInput" />
+            </view>
+          </view>
+        </swiper-item>
+
+        <!-- 第 2 步：能力 -->
+        <swiper-item>
+          <view class="form-card">
+            <view class="form-head"><view class="fh-ico ico-leaf"></view><view><view class="fh-title">你的能力</view><view class="fh-desc">选择你擅长的志愿服务技能（可多选）</view></view></view>
+            <view class="section">
+              <view class="tags-wrap {{isShaking ? 'shake' : ''}}">
+                <view class="tag {{item.selected ? 'tag-active' : ''}}" wx:for="{{tags}}" wx:key="id" bindtap="toggleTag" data-index="{{index}}">{{item.name}}</view>
+              </view>
+            </view>
+          </view>
+          <view class="form-card">
+            <view class="form-head"><view class="fh-ico ico-pen"></view><view><view class="fh-title">你的自述</view><view class="fh-desc">用一两句话说说你的志愿经历</view></view></view>
+            <view class="section">
+              <textarea class="textarea-box" placeholder="用一两句话说说你的志愿经历" maxlength="100" value="{{selfIntro}}" bindinput="onIntroInput" adjust-position />
+              <view class="word-count {{selfIntro.length >= 90 ? 'text-warning' : ''}}">{{selfIntro.length}}/100</view>
+            </view>
+          </view>
+        </swiper-item>
+
+        <!-- 第 3 步：确认 -->
+        <swiper-item>
+          <view class="form-card">
+            <view class="form-head"><view class="fh-ico ico-check"></view><view><view class="fh-title">确认报名信息</view><view class="fh-desc">提交前请核对，之后可修改</view></view></view>
+            <view class="section">
+              <view class="confirm-row"><text>姓名</text><text>{{name || '未填写'}}</text></view>
+              <view class="confirm-row"><text>性别 / 年龄</text><text>{{gender || '未填写'}} · {{age || '未填写'}} 岁</text></view>
+              <view class="confirm-row"><text>手机号</text><text>{{skipPhone ? '暂不填（需补录）' : (phone || '未填写')}}</text></view>
+              <view class="confirm-row"><text>标签</text><text>{{tags.length ? tags.length + ' 个' : '未选择'}}</text></view>
+              <view class="confirm-row"><text>自述</text><text class="confirm-intro">{{selfIntro || '未填写'}}</text></view>
+              <view class="mismatch" wx:if="{{mismatchText}}">与活动要求不符：{{mismatchText}}。仍可提交，管理者会复核。</view>
+              <view class="req-line" wx:if="{{requirementText}}">招募要求 · {{requirementText}}</view>
+            </view>
+          </view>
+        </swiper-item>
+      </swiper>
+
+      <!-- 底部操作 -->
+      <view class="bottom-bar">
+        <view class="btn-prev" wx:if="{{step > 0}}" bindtap="prevStep">上一步</view>
+        <view class="btn-next" wx:if="{{step < 2}}" bindtap="nextStep">下一步 →</view>
+        <view class="btn-submit {{submitting ? 'btn-disabled' : ''}}" wx:else hover-class="press" bindtap="onSubmit">✓ 提交申请</view>
+      </view>
+      <view class="footer-note">感谢你的参与，让美好发生</view>
+    </block>
+  </view>
+
+  <!-- 订阅授权已迁至 S3b 申请成功页：本页加载与提交均不弹授权 -->
+</view>

@@ -1,0 +1,173 @@
+/* pages/common/profile-home/profile-home.wxss · 定稿-我的-管理委员 v2 */
+/* 颜色/圆角/间距全部走 tokens；装饰层 pointer-events:none，不吞点击 */
+.page-container {
+  position: relative;
+  min-height: 100vh;
+  background: var(--color-bg);
+  padding-bottom: calc(140rpx + env(safe-area-inset-bottom));
+  overflow: hidden;
+  box-sizing: border-box;
+}
+.deco-layer { position: fixed; inset: 0; z-index: 1; pointer-events: none; overflow: hidden; }
+.deco-side {
+  position: absolute; left: 0; bottom: 0; width: 100%;
+  opacity: .5; pointer-events: none;
+}
+.content-layer { position: relative; z-index: 10; }
+
+.hero-wrap { position: relative; }
+.hero-art { display: block; width: 100%; pointer-events: none; }
+
+.card {
+  background: var(--color-card);
+  border-radius: var(--radius-card-lg);
+  box-shadow: var(--shadow-card-soft);
+  margin: 0 28rpx var(--space-md);
+  padding: var(--space-md);
+  box-sizing: border-box;
+}
+
+/* 身份卡 */
+.identity-card { margin-top: -8rpx; }
+.id-top { display: flex; align-items: center; gap: 24rpx; }
+/* 头像：设计稿圆形外圈（浅绿描边），无花环；默认嫩芽小人居中于圈内 */
+.avatar-wrap {
+  position: relative; width: 132rpx; height: 132rpx; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 50%;
+  border: 3rpx solid rgba(67, 165, 104, .45);
+  background: radial-gradient(circle at 50% 42%, #F7FBF4 0%, #EEF6E9 100%);
+  box-sizing: border-box;
+}
+.avatar-img {
+  position: relative; width: 96rpx; height: 96rpx; display: block;
+  border-radius: 50%; overflow: hidden;
+}
+.avatar-cam {
+  position: absolute; right: 0; bottom: 0;
+  width: 40rpx; height: 40rpx; line-height: 40rpx; text-align: center;
+  background: var(--color-primary); color: #fff; font-size: 22rpx;
+  border-radius: 50%; border: 2rpx solid #fff;
+}
+.id-info { flex: 1; min-width: 0; }
+.id-name {
+  font-size: 40rpx; font-weight: 700; color: var(--color-text-1);
+  line-height: 1.25; margin-bottom: 8rpx;
+}
+.role-badge {
+  display: inline-block; padding: 4rpx 18rpx; margin-bottom: 8rpx;
+  background: var(--color-primary-weak); color: var(--color-primary-dark);
+  font-size: 24rpx; border-radius: var(--radius-pill);
+}
+.id-phone { font-size: 26rpx; color: var(--color-text-2); }
+/* 进度条与「资料完整度」同一行（设计稿） */
+.id-progress { margin-top: 24rpx; display: flex; align-items: center; gap: 20rpx; }
+.progress-track {
+  flex: 1; height: 14rpx; border-radius: var(--radius-pill);
+  background: var(--color-line); overflow: hidden;
+}
+.progress-fill {
+  height: 100%; border-radius: var(--radius-pill);
+  background: linear-gradient(90deg, var(--color-primary-dark), var(--color-primary));
+}
+.progress-label { font-size: 24rpx; color: var(--color-text-2); flex-shrink: 0; }
+
+/* 概览卡 */
+.overview-card {
+  position: relative; min-height: 190rpx; overflow: hidden;
+  display: flex; align-items: center;
+}
+.ov-info { position: relative; z-index: 2; padding-left: 8rpx; }
+.ov-num {
+  font-size: 92rpx; font-weight: 700; color: var(--color-primary-dark);
+  line-height: 1; font-style: italic; letter-spacing: 2rpx;
+}
+.ov-label { margin-top: 8rpx; font-size: 27rpx; color: var(--color-text-2); }
+/* 盆栽插画：设计稿水彩盆栽（深棕花盆+嫩芽+种子袋/书），白底洗白后与卡片无缝 */
+.ov-art { position: absolute; pointer-events: none; }
+/* 管理委员：种子袋版 395×235，盆栽+水彩居中偏右、底部贴卡片下沿不溢出 */
+.ov-art-manager { right: 10rpx; bottom: 0; width: 288rpx; }
+/* 志愿者：书版 403×248，书在右下；略收窄并上移，整图完整落在卡片内、居中偏右 */
+.ov-art-volunteer { right: 8rpx; bottom: 8rpx; width: 268rpx; }
+
+/* 菜单 */
+.menu-card { padding: 8rpx var(--space-md); }
+.menu-row {
+  display: flex; align-items: center; min-height: 92rpx;
+  border-bottom: 1rpx solid var(--color-line);
+}
+.menu-row:last-child { border-bottom: none; }
+.menu-ico {
+  width: 40rpx; height: 40rpx; margin-right: 22rpx; flex-shrink: 0;
+  position: relative; box-sizing: border-box;
+}
+.menu-label { flex: 1; font-size: 30rpx; color: var(--color-text-1); }
+.menu-arrow { font-size: 40rpx; color: var(--color-text-3); line-height: 1; }
+
+/* 线性菜单图标（纯 CSS，无烧图） */
+.ico-user { border: 3rpx solid var(--color-text-2); border-radius: 8rpx; }
+.ico-user::before {
+  content: ''; position: absolute; left: 11rpx; top: 6rpx;
+  width: 12rpx; height: 12rpx; border: 3rpx solid var(--color-text-2);
+  border-radius: 50%;
+}
+.ico-user::after {
+  content: ''; position: absolute; left: 7rpx; bottom: 5rpx;
+  width: 20rpx; height: 10rpx; border: 3rpx solid var(--color-text-2);
+  border-bottom: none; border-radius: 12rpx 12rpx 0 0;
+}
+.ico-check { border: 3rpx solid var(--color-text-2); border-radius: 8rpx; }
+.ico-check::before {
+  content: '✓'; position: absolute; left: 0; right: 0; top: -6rpx;
+  text-align: center; font-size: 26rpx; color: var(--color-text-2); line-height: 34rpx;
+}
+.ico-list { border: 3rpx solid var(--color-text-2); border-radius: 8rpx; }
+.ico-list::before {
+  content: ''; position: absolute; left: 7rpx; right: 7rpx; top: 8rpx;
+  height: 3rpx; background: var(--color-text-2);
+  box-shadow: 0 9rpx 0 var(--color-text-2), 0 18rpx 0 var(--color-text-2);
+}
+.ico-shield { border: 3rpx solid var(--color-text-2); border-radius: 50% 50% 42% 42%; }
+.ico-shield::before {
+  content: ''; position: absolute; left: 12rpx; top: 8rpx;
+  width: 10rpx; height: 14rpx;
+  border: 3rpx solid var(--color-text-2); border-top: none; border-right: none;
+  transform: rotate(-45deg);
+}
+.ico-switch {
+  border: 3rpx dashed var(--color-text-2); border-radius: 50%;
+}
+.ico-switch::before {
+  content: '↻'; position: absolute; inset: 0;
+  text-align: center; line-height: 34rpx; font-size: 26rpx; color: var(--color-text-2);
+}
+.ico-info { border: 3rpx solid var(--color-text-2); border-radius: 50%; }
+.ico-info::before {
+  content: 'i'; position: absolute; inset: 0;
+  text-align: center; line-height: 34rpx; font-size: 26rpx;
+  font-weight: 700; color: var(--color-text-2);
+}
+
+/* 退出登录 */
+.logout-btn {
+  margin: 8rpx 28rpx 0; height: 88rpx;
+  display: flex; align-items: center; justify-content: center; gap: 12rpx;
+  border: 2rpx solid var(--color-danger); border-radius: var(--radius-pill);
+  background: var(--color-danger-weak); color: var(--color-danger);
+  font-size: 30rpx; font-weight: 500; box-sizing: border-box;
+}
+.logout-ico { font-size: 34rpx; line-height: 1; }
+
+/* 错误态 */
+.err-box {
+  background: var(--color-card); border-radius: var(--radius-card-lg);
+  margin: var(--space-md) 28rpx; padding: 72rpx 40rpx; text-align: center;
+  box-shadow: var(--shadow-card-soft);
+}
+.err-title { font-size: 32rpx; font-weight: 600; color: var(--color-text-1); margin-bottom: 12rpx; }
+.err-desc { font-size: 26rpx; color: var(--color-text-2); margin-bottom: 32rpx; }
+.retry {
+  display: inline-block; padding: 16rpx 48rpx; border-radius: var(--radius-pill);
+  background: var(--color-primary); color: #fff; font-size: 28rpx;
+}
+.press { opacity: var(--press-opacity); }

@@ -1,0 +1,61 @@
+<view class="page">
+  <view class="deco-layer">
+    <view class="deco-circle deco-1"></view>
+    <view class="deco-circle deco-2"></view>
+    <view class="deco-spark">✦</view>
+  </view>
+
+  <view class="content-layer">
+    <!-- loading 骨架 -->
+    <block wx:if="{{pageState === 'loading'}}">
+      <view class="card skeleton-card">
+        <view class="sk-circle sk-pulse"></view>
+        <view class="sk-line sk-pulse"></view>
+        <view class="sk-line short sk-pulse"></view>
+      </view>
+    </block>
+
+    <!-- empty / error 可重试 -->
+    <block wx:elif="{{pageState === 'empty' || pageState === 'error'}}">
+      <view class="card state-card">
+        <view class="state-icon">!</view>
+        <view class="state-title">{{pageState === 'empty' ? '申请记录不存在' : '加载失败'}}</view>
+        <view class="state-desc">{{errorMsg}}</view>
+        <button class="btn-primary" bindtap="onRetry">重新加载</button>
+      </view>
+    </block>
+
+    <!-- normal / degraded -->
+    <block wx:else>
+      <view class="success-card">
+        <view class="success-badge">✓</view>
+        <view class="success-title">申请已提交</view>
+        <view class="rank" wx:if="{{seqNo > 0}}">你是第 {{seqNo}} 位申请者</view>
+        <view class="rank" wx:else>位次确认中，请稍后查看</view>
+        <view class="success-hint">已申请，请耐心等待管理员录用</view>
+      </view>
+
+      <view class="card activity-card">
+        <view class="card-label">申请活动</view>
+        <view class="activity-title">{{activity.title || '志愿活动'}}</view>
+        <view class="activity-note">管理员录用后才会公布集合时间与地点</view>
+      </view>
+
+      <view class="card notify-card">
+        <view class="notify-head">
+          <view class="notify-title">接收后续通知</view>
+          <view class="switch {{notifyWanted ? 'on' : ''}}" bindtap="onToggleNotify">
+            <view class="knob"></view>
+          </view>
+        </view>
+        <view class="notify-desc">{{templateLabels[0]}} · {{templateLabels[1]}} · {{templateLabels[2]}}</view>
+        <view class="notify-tip">开启后才请求订阅额度，不开启不消耗</view>
+      </view>
+
+      <view wx:if="{{pageState === 'degraded'}}" class="degraded-bar">{{authText}}</view>
+
+      <button class="btn-primary" loading="{{withdrawing}}" bindtap="onDone">完成</button>
+      <view class="withdraw" bindtap="onWithdraw">撤回申请</view>
+    </block>
+  </view>
+</view>

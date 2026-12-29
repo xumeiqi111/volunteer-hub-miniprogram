@@ -1,0 +1,83 @@
+<!-- pages/manager/match/match.wxml · 定稿-录用建议 v2（视觉层重构 · 逻辑层冻结） -->
+<view class="page-container">
+  <view class="deco-layer" aria-hidden="true">
+    <image class="deco-footer" src="/assets/deco/deco-match-footer.jpg" mode="widthFix" />
+  </view>
+  <view class="content-layer">
+    <view class="hero-wrap">
+      <image class="hero-art" src="/assets/deco/hero-match-clean.jpg" mode="widthFix" aria-hidden="true" />
+      <view class="regen-fab" hover-class="press" bindtap="regenerate">重新生成 ↻</view>
+    </view>
+
+    <!-- 系统状态告知：AI 降级 -->
+    <view class="notice" wx:if="{{isFallback}}">
+      <view class="notice-bar"></view>
+      <view class="notice-body">解析超时 · {{latency}}ms，本结果仅按标签排序</view>
+    </view>
+    <view class="unverified-tip" wx:if="{{!loading && unverifiedCount > 0}}">{{unverifiedCount}} 条理由未取到原文引用</view>
+
+    <!-- 分步骨架 -->
+    <view class="loading-skeleton" wx:if="{{loading}}">
+      <view class="step {{loadingStep >= 0 ? 'step-on' : ''}}">① 正在解析志愿者自述…</view>
+      <view class="step {{loadingStep >= 1 ? 'step-on' : ''}}">② 正在提取岗位标签…</view>
+      <view class="step {{loadingStep >= 2 ? 'step-on' : ''}}">③ 正在生成可解释理由…</view>
+    </view>
+
+    <!-- 候选卡：分数关联 item.score -->
+    <view class="list-wrap" wx:if="{{!loading && list.length > 0}}">
+      <view class="card" wx:for="{{list}}" wx:key="signupId">
+        <view class="card-top">
+          <view class="rank">{{index + 1 < 10 ? '0' + (index + 1) : index + 1}}</view>
+          <image class="avatar" src="{{item.avatar}}" mode="aspectFill" aria-hidden="true" />
+          <view class="who">
+            <view class="name">{{item.name}}</view>
+            <view class="tags">
+              <view class="tag" wx:for="{{item.tags}}" wx:for-item="tag" wx:key="*this">{{tag}}</view>
+            </view>
+          </view>
+          <view class="score-ring">
+            <text class="score-num">{{item.score}}</text>
+            <text class="score-unverified" wx:if="{{item.unverified}}">未校验 ⓘ</text>
+          </view>
+        </view>
+        <view class="reason" bindtap="highlightQuote" data-index="{{index}}">
+          <view class="reason-label">匹配理由</view>
+          <view class="reason-text">{{item.reason}}</view>
+          <view class="quote-panel" wx:if="{{item.showQuote}}">
+            <quote-highlight text="{{item.selfIntro}}" quote="{{item.quote}}" active="{{true}}" />
+          </view>
+          <view class="reason-toggle">{{item.showQuote ? '收起原文' : '查看原文依据 ›'}}</view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 失败态：展示云端返回的真实原因，避免 error 被渲染成一片空白 -->
+    <view class="state-card" wx:if="{{!loading && error}}">
+      <view class="state-title">建议名单生成失败</view>
+      <view class="state-desc">{{error}}</view>
+      <view class="state-tip" wx:if="{{isPermissionError}}">当前账号在云端不是管理委员：请在「云开发 → 数据库 → users」中把本账号文档的 role 设为 manager，再点下方重试。前端「演示角色切换」只改本地视角，不能给云端提权。</view>
+      <view class="state-tip" wx:else>请确认云函数 api 已重新部署、网络正常后重试。</view>
+      <view class="state-retry" hover-class="press" bindtap="regenerate">重试生成 ↻</view>
+    </view>
+
+    <!-- 成功但零候选：候选池只取本活动「待录用」申请 -->
+    <view class="state-card" wx:if="{{!loading && !error && hasGenerated && !list.length}}">
+      <view class="state-title">当前活动暂无待录用申请</view>
+      <view class="state-desc">AI 录用建议只从本活动的「待录用」申请中生成候选；已录用、已撤回或无人报名的活动不会产出名单。</view>
+      <view class="state-tip">可到「报名确认」查看该活动的分组人数，或换用仍有待录用申请的活动（演示数据中为「图书馆图书整理志愿」）。</view>
+      <view class="state-retry" hover-class="press" bindtap="regenerate">重新生成 ↻</view>
+    </view>
+
+    <empty-state wx:if="{{!loading && !hasGenerated && !error}}" compact title="还没有建议名单" desc="点击右上角「重新生成」，AI 将基于标签与自述生成带引用的录用建议" />
+
+    <view class="result-actions" wx:if="{{!loading && list.length > 0}}">
+      <view wx:if="{{!confirmed}}" class="btn-copy" hover-class="press" bindtap="confirmRecommend">确认推荐名单 →</view>
+      <view wx:else class="confirm-done">
+        <view class="cd-icon">✓</view>
+        <view class="cd-text">已确认推荐 {{confirmedCount}} 人进入报名名单</view>
+        <view class="cd-sub">法定报名请在 i 志愿后台完成</view>
+      </view>
+      <view class="copy-sub" hover-class="press" bindtap="copyList">复制名单用于线下核对</view>
+    </view>
+  </view>
+</view>

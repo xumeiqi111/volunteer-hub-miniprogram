@@ -1,0 +1,234 @@
+<!-- pages/manager/confirm/confirm.wxml · 录用确认 v4（三组 + 时长补录） -->
+<view class="page-container">
+  <view class="deco-layer" aria-hidden="true">
+    <image class="deco-side" src="/assets/deco/deco-plants-side.png" mode="widthFix" />
+  </view>
+
+  <view class="content-layer">
+    <view class="hero-block">
+      <image class="hero-art" src="/assets/deco/hero-confirm-top.jpg" mode="widthFix" />
+      <view class="hero-dynamic">{{ambiguousCount}} 人待消歧</view>
+    </view>
+
+    <!-- ① 吸顶搜索框：只按手机号；精确命中唯一已录用记录 → 打开时长补录 -->
+    <view class="search-bar">
+      <input
+        class="search-input"
+        placeholder="搜索手机号（精确 11 位可补录时长）"
+        placeholder-class="search-ph"
+        value="{{keyword}}"
+        bindinput="onSearchInput"
+        confirm-type="search"
+      />
+      <view class="search-icon" aria-hidden="true">⌕</view>
+      <view class="search-action {{canBackfill ? 'search-action-on' : ''}}" bindtap="openBackfill">补录时长</view>
+    </view>
+
+    <!-- 搜索命中结果 + 已补录时长记录 -->
+    <view class="search-result" wx:if="{{searchRows.length}}">
+      <view class="sr-row" wx:for="{{searchRows}}" wx:for-item="row" wx:key="signupId">
+        <text class="sr-name">{{row.name}}</text>
+        <text class="sr-phone">{{row.phone}}</text>
+        <text class="sr-state">{{row.stateText}}</text>
+      </view>
+      <view class="sr-tip" wx:if="{{!canBackfill}}">仅「手机号精确命中唯一已录用人员」时可补录时长；撞号需先消歧。</view>
+    </view>
+    <view class="hours-card" wx:if="{{hoursList.length}}">
+      <view class="hours-head">已补录志愿时长（{{hoursList.length}}）</view>
+      <view class="hours-row" wx:for="{{hoursList}}" wx:key="id">
+        <text class="hr-name">{{item.name}}</text>
+        <text class="hr-phone">{{item.phone}}</text>
+        <text class="hr-hours">{{item.hours}} 小时</text>
+      </view>
+    </view>
+
+    <view class="skeleton-list" wx:if="{{pageState === 'loading'}}">
+      <view class="sk-row" wx:for="{{5}}" wx:key="*this"><view class="sk-block"></view></view>
+    </view>
+    <view class="err-box" wx:elif="{{pageState === 'error'}}">
+      <view>加载失败</view>
+      <button size="mini" bindtap="fetchData">重试</button>
+    </view>
+
+    <block wx:else>
+      <!-- 三组：待录用 / 已录用 / 待提醒（签到名单归考勤看板） -->
+      <scroll-view class="group-bar" scroll-x>
+        <view
+          class="group-chip {{activeGroup === item.key ? 'group-on' : ''}}"
+          wx:for="{{groups}}"
+          wx:key="key"
+          data-key="{{item.key}}"
+          bindtap="onGroupTap"
+        >{{item.label}} <text class="group-count">{{groupCounts[item.key] || 0}}</text></view>
+      </scroll-view>
+      <view class="group-empty" wx:if="{{pageState === 'empty'}}">该分组暂无人员</view>
+
+      <view class="req-banner" wx:if="{{requirementText}}">
+        <view class="req-title">本活动要求</view>
+        <view class="req-desc">{{requirementText}}</view>
+      </view>
+
+      <!-- 系统状态告知：只剩撞号待消歧（手机号补录已不存在） -->
+      <view class="status-notice" wx:if="{{ambiguousCount > 0}}">
+        <view class="sn-track"><view class="sn-fill"></view></view>
+        <view class="sn-body">
+          <view class="sn-icon" aria-hidden="true">
+            <view class="sn-link sn-link-a"></view>
+            <view class="sn-link sn-link-b"></view>
+            <view class="sn-slash"></view>
+          </view>
+          <view class="sn-copy">
+            <view class="sn-label">AI 辅助核对已降级 · 转人工</view>
+            <view class="sn-desc">{{ambiguousCount}} 人手机号撞号待消歧，请人工核对后再录用</view>
+          </view>
+        </view>
+      </view>
+
+      <scroll-view class="screen-bar" scroll-x>
+        <view
+          class="screen-chip {{screenFilter === item ? 'screen-on' : ''}}"
+          wx:for="{{screenFilters}}" wx:key="*this"
+          data-filter="{{item}}" hover-class="press" bindtap="onScreenFilterTap"
+        >{{item}} <text class="screen-count">{{screenCounts[item] || 0}}</text></view>
+      </scroll-view>
+
+      <view class="multi-bar" wx:if="{{multiMode}}">
+        <view class="multi-count">已选 {{selectedCount}} 人</view>
+        <view class="multi-ops">
+          <view class="multi-btn" bindtap="selectAll">全选/反选</view>
+          <view class="multi-btn" data-status="未录用" bindtap="prepareBatch">批量驳回</view>
+          <view class="multi-btn multi-exit" bindtap="exitMulti">退出</view>
+        </view>
+      </view>
+
+      <view class="list-wrap">
+        <swipe-row
+          wx:for="{{list}}"
+          wx:key="signupId"
+          disabled="{{multiMode}}"
+          hint="{{false}}"
+          data-id="{{item.signupId}}"
+        >
+          <view
+            class="row {{item.matchState === '待消歧' ? 'row-conflict' : ''}} {{item._selected ? 'row-selected' : ''}}"
+            data-index="{{index}}"
+            bindtap="onRowTap"
+            bindlongpress="onRowLongPress"
+          >
+            <image
+              class="row-ring"
+              src="{{item.matchState === '待消歧' ? '/assets/illu/illu-ring-danger.png' : (item.applyState === '已录用' ? '/assets/illu/illu-ring-green.png' : '/assets/illu/illu-ring-orange.png')}}"
+              mode="widthFix"
+              aria-hidden="true"
+            />
+            <view class="row-main">
+              <view class="row-name">{{item.name}}</view>
+              <view class="row-sid">
+                <block wx:if="{{item._hlHit}}">
+                  {{item._hlBefore}}<text class="hl">{{keyword}}</text>{{item._hlAfter}}
+                </block>
+                <block wx:else>{{item.phone}}</block>
+              </view>
+            </view>
+            <view class="row-chevron" aria-hidden="true">›</view>
+
+            <view class="row-action" catchtap="noop">
+              <block wx:if="{{item.matchState === '待消歧'}}">
+                <view class="conflict-pill">待消歧</view>
+                <view class="conflict-opt" data-keep="{{item.signupId}}" data-drop="{{item.conflictDrop}}" catchtap="onConflictCard">核对 ›</view>
+              </block>
+              <view class="cancel-hire" wx:elif="{{item.applyState === '已录用'}}" data-index="{{index}}" catchtap="cancelHire">取消录用</view>
+              <view class="seg-mark" wx:else>
+                <view
+                  class="seg-opt {{item.volunteerStatus === '已录用' ? 'seg-on' : ''}}"
+                  data-index="{{index}}" data-status="已录用" catchtap="markRow"
+                >录用</view>
+                <view
+                  class="seg-opt {{item.volunteerStatus === '未录用' ? 'seg-on seg-off' : ''}}"
+                  data-index="{{index}}" data-status="未录用" catchtap="markRow"
+                >驳回</view>
+              </view>
+            </view>
+          </view>
+        </swipe-row>
+      </view>
+    </block>
+
+    <view class="bottom-bar" wx:if="{{multiMode}}">
+      <view class="bottom-sum">已选 {{selectedCount}} 人</view>
+      <view class="bottom-btn" data-status="已录用" bindtap="prepareBatch">批量录用</view>
+    </view>
+  </view>
+
+  <view class="undo-bar" wx:if="{{lastBatch}}" bindtap="undoBatch">↩ 撤销上一步批量标记</view>
+
+  <confirm-sheet
+    show="{{showBatchConfirm}}"
+    title="批量录用确认"
+    desc="确认后这些申请将统一录用或驳回；录用占用名额，可在撤销条回退。"
+    summary="{{[{label:'处理人数', value: selectedCount + ' 人'}, {label:'目标状态', value: batchTargetStatus}]}}"
+    confirmText="确认处理"
+    bind:confirm="confirmBatch"
+    bind:cancel="cancelBatch"
+  />
+
+  <!-- ⑦ 志愿时长补录：手机号精确命中后二次确认 -->
+  <bottom-sheet show="{{showBackfill}}" title="补录志愿时长" bind:close="closeBackfill">
+    <view class="fill-sheet">
+      <view class="fill-desc" wx:if="{{backfillTarget}}">{{backfillTarget.name}} · {{backfillTarget.phone}} · {{activity.title}}</view>
+      <view class="fill-field">
+        <view class="fill-label">补录时长（小时）</view>
+        <input class="fill-input" type="digit" placeholder="例如 2" value="{{backfillHours}}" bindinput="onBackfillHoursInput" />
+      </view>
+      <view class="fill-field">
+        <view class="fill-label">补录原因</view>
+        <input class="fill-input" placeholder="例如 i 志愿签到失败，事后补录" value="{{backfillReason}}" bindinput="onBackfillReasonInput" />
+      </view>
+      <button class="fill-submit" bindtap="confirmBackfill">确认补录</button>
+    </view>
+  </bottom-sheet>
+
+  <!-- 志愿者详情：管理员只读 -->
+  <bottom-sheet show="{{showDetail}}" title="志愿者详情" bind:close="closeDetail">
+    <view class="detail-sheet" wx:if="{{detailItem}}">
+      <view class="detail-head">
+        <image
+          class="detail-ring"
+          src="{{detailItem.matchState === '待消歧' ? '/assets/illu/illu-ring-danger.png' : (detailItem.applyState === '已录用' ? '/assets/illu/illu-ring-green.png' : '/assets/illu/illu-ring-orange.png')}}"
+          mode="widthFix"
+        />
+        <view class="detail-head-text">
+          <view class="detail-name">{{detailItem.name}}</view>
+          <view class="detail-phone">{{detailItem.phone}}</view>
+        </view>
+        <view class="detail-status">{{detailItem.volunteerStatus || '待录用'}}</view>
+      </view>
+
+      <view class="detail-grid">
+        <view class="detail-cell"><text class="detail-k">性别</text><text class="detail-v">{{detailItem.gender || '未填'}}</text></view>
+        <view class="detail-cell"><text class="detail-k">年龄</text><text class="detail-v">{{detailItem.age ? detailItem.age + ' 岁' : '未填'}}</text></view>
+        <view class="detail-cell"><text class="detail-k">活动要求</text><text class="detail-v detail-{{detailItem.screenClass}}">{{detailItem.screenState}}</text></view>
+        <view class="detail-cell"><text class="detail-k">申请状态</text><text class="detail-v">{{detailItem.applyState}}</text></view>
+      </view>
+
+      <view class="detail-section">
+        <view class="detail-k">擅长标签</view>
+        <view class="detail-tags" wx:if="{{detailItem.tags.length}}">
+          <text class="row-tag" wx:for="{{detailItem.tags}}" wx:for-item="tag" wx:key="*this">{{tag}}</text>
+        </view>
+        <view class="detail-v" wx:else>未填写</view>
+      </view>
+
+      <view class="detail-section">
+        <view class="detail-k">个人自述</view>
+        <view class="detail-v detail-intro">{{detailItem.selfIntro || '未填写'}}</view>
+      </view>
+
+      <view class="detail-section" wx:if="{{detailItem.screenState !== '符合'}}">
+        <view class="detail-k">筛选说明</view>
+        <view class="detail-v detail-intro">{{detailItem.screenReason}}</view>
+      </view>
+      <view class="detail-cancel" wx:if="{{detailItem.applyState === '已录用'}}" data-id="{{detailItem.signupId}}" bindtap="cancelHireById">取消录用</view>
+    </view>
+  </bottom-sheet>
+</view>

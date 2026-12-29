@@ -1,0 +1,8 @@
+{
+  "navigationBarTitleText": "接龙管理",
+  "enablePullDownRefresh": true,
+  "usingComponents": {
+    "count-up": "../../../components/count-up/count-up",
+    "empty-state": "/components/empty-state/empty-state"
+  }
+}

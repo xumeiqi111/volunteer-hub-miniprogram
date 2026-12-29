@@ -1,0 +1,55 @@
+<view class="page">
+  <view class="deco-layer" aria-hidden="true">
+    <view class="deco-circle"></view>
+  </view>
+
+  <view class="content-layer">
+    <view class="skeleton-card" wx:if="{{pageState === 'loading'}}">
+      <view class="sk-line sk-pulse"></view>
+      <view class="sk-line short sk-pulse"></view>
+      <view class="sk-block sk-pulse"></view>
+    </view>
+
+    <view class="state-card" wx:elif="{{pageState === 'error' || pageState === 'empty'}}">
+      <view class="state-icon">!</view>
+      <view class="state-title">{{pageState === 'empty' ? '暂无已录用报名' : '加载失败'}}</view>
+      <view class="state-desc">{{errorMsg}}</view>
+      <button class="btn-primary" bindtap="onRetry">重新加载</button>
+    </view>
+
+    <block wx:else>
+      <view class="hired-banner">
+        <view class="hired-pill">已录用 · 待到场</view>
+        <view class="hired-title">{{activity.title}}</view>
+        <view class="hired-desc">管理员已确认你的申请，报名成功</view>
+      </view>
+
+      <view class="card info-card">
+        <view class="info-row">
+          <view class="info-label">集合时间</view>
+          <view class="info-value">{{timeText}}</view>
+        </view>
+        <view class="info-row">
+          <view class="info-label">集合地点</view>
+          <view class="info-value">{{locationText}}</view>
+        </view>
+        <view class="info-row">
+          <view class="info-label">申请位次</view>
+          <view class="info-value">第 {{signup.seqNo}} 位</view>
+        </view>
+      </view>
+
+      <view class="card remind-card" bindtap="onReminderTip">
+        <view class="remind-title">开场前 30 分钟到场提醒 ›</view>
+        <view class="remind-desc">已开启通知的同学，管理员将在开场前手动下发到场提醒</view>
+      </view>
+
+      <view wx:if="{{pageState === 'degraded'}}" class="degraded-bar">未开启后续通知，相关提醒将转人工</view>
+
+      <button class="btn-cancel {{canCancel ? '' : 'btn-disabled'}}" loading="{{cancelling}}" bindtap="onCancelEnroll">
+        {{canCancel ? '取消报名（释放名额）' : cancelTip}}
+      </button>
+      <view class="cancel-tip">距开场 3 小时以上才可取消；已签到、活动进行中或已结束后不可取消。</view>
+    </block>
+  </view>
+</view>

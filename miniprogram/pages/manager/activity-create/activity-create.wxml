@@ -1,0 +1,92 @@
+<!-- pages/manager/activity-create/activity-create.wxml · 定稿-创建活动 v2（视觉层重构 · 逻辑层冻结） -->
+<view class="page-container">
+  <!-- 自定义导航栏：返回与标题同一行，视觉与原生 navigationBar 对齐 -->
+  <view class="custom-nav" style="padding-top: {{statusBarHeight}}px;">
+    <view class="cn-row">
+      <view class="cn-back" hover-class="press" bindtap="onBack" aria-label="返回">
+        <view class="cn-arrow"></view>
+      </view>
+      <view class="cn-title">创建活动</view>
+    </view>
+  </view>
+  <view class="hero-wrap">
+    <image class="hero-art" src="/assets/deco/hero-create-clean.jpg" mode="widthFix" aria-hidden="true" />
+  </view>
+
+  <view class="form-card">
+    <view class="field-head"><view class="fh-ico ico-edit"></view><view class="fh-title">活动名称</view></view>
+    <input class="input-box" placeholder="给活动起个名字" value="{{title}}" bindinput="onTitleInput" maxlength="30" />
+    <view class="field-error" wx:if="{{titleError}}">{{titleError}}</view>
+  </view>
+
+  <view class="form-card card-row">
+    <view class="field-head"><view class="fh-ico ico-people"></view><view class="fh-title">计划名额</view></view>
+    <view class="stepper">
+      <view class="step-btn" data-delta="-1" bindtap="onStepTap" bindlongpress="onStepLongPress" bindtouchend="onStepTouchEnd">−</view>
+      <text class="step-value">{{capacity}}</text>
+      <view class="step-btn" data-delta="1" bindtap="onStepTap" bindlongpress="onStepLongPress" bindtouchend="onStepTouchEnd">+</view>
+    </view>
+  </view>
+
+  <view class="form-card">
+    <view class="field-head"><view class="fh-ico ico-list"></view><view class="fh-title">活动描述</view></view>
+    <textarea class="textarea-box" placeholder="时间、地点、需要准备什么" value="{{desc}}" bindinput="onDescInput" maxlength="200" adjust-position />
+    <view class="word-count">{{desc.length}}/200</view>
+    <button class="btn-polish" bindtap="onPolish">AI 润色（未接入）</button>
+  </view>
+
+  <!-- v1.7 B18：集合时间 / 时长 / 地点为必填，录用后才在志愿者侧展示 -->
+  <view class="form-card">
+    <view class="field-head"><view class="fh-ico ico-clock"></view><view class="fh-title">集合时间</view></view>
+    <view class="time-row">
+      <picker mode="date" value="{{startDate}}" bindchange="onDateChange">
+        <view class="pick-box">{{startDate || '选择日期'}}</view>
+      </picker>
+      <picker mode="time" value="{{startTime}}" bindchange="onTimeChange">
+        <view class="pick-box">{{startTime || '选择时间'}}</view>
+      </picker>
+    </view>
+  </view>
+
+  <view class="form-card card-row">
+    <view class="field-head"><view class="fh-ico ico-clock"></view><view class="fh-title">活动时长（分钟）</view></view>
+    <input class="input-box duration-input" type="number" value="{{duration}}" bindinput="onDurationInput" maxlength="4" />
+  </view>
+
+  <view class="form-card">
+    <view class="field-head"><view class="fh-ico ico-list"></view><view class="fh-title">集合地点</view></view>
+    <input class="input-box" placeholder="例如 学校南门广场" value="{{location}}" bindinput="onLocationInput" maxlength="50" />
+  </view>
+
+  <view class="form-card">
+    <view class="field-head"><view class="fh-ico ico-tags"></view><view class="fh-title">技能标签</view></view>
+    <view class="req-chips">
+      <view class="req-chip {{item.on ? 'req-on' : ''}}" wx:for="{{skillTags}}" wx:key="name" data-name="{{item.name}}" hover-class="press" bindtap="toggleTag">{{item.name}}</view>
+    </view>
+  </view>
+
+  <!-- 以下为活动要求（逻辑保留，视觉延续同一套卡片语言） -->
+  <view class="form-card">
+    <view class="field-head"><view class="fh-ico ico-person"></view><view class="fh-title">性别要求</view></view>
+    <view class="req-chips">
+      <view class="req-chip {{genderRequirement === item ? 'req-on' : ''}}" wx:for="{{genderOptions}}" wx:key="*this" data-gender="{{item}}" hover-class="press" bindtap="onGenderTap">{{item}}</view>
+    </view>
+  </view>
+  <view class="form-card card-row">
+    <view class="field-head"><view class="fh-ico ico-clock"></view><view class="fh-title">年龄要求</view></view>
+    <view class="age-row">
+      <input class="input-box" type="number" maxlength="3" placeholder="最小 例如 18" value="{{minAge}}" bindinput="onMinAgeInput" />
+      <text class="age-sep">至</text>
+      <input class="input-box" type="number" maxlength="3" placeholder="最大 例如 60" value="{{maxAge}}" bindinput="onMaxAgeInput" />
+    </view>
+  </view>
+  <view class="form-card">
+    <view class="field-head"><view class="fh-ico ico-note"></view><view class="fh-title">其他要求</view></view>
+    <textarea class="textarea-box small" placeholder="例如：需自备手套、未成年人须家长陪同" value="{{otherRequirement}}" bindinput="onOtherInput" maxlength="100" adjust-position />
+  </view>
+
+  <view class="bottom-bar">
+    <view class="btn-back" hover-class="press" bindtap="onBack">取消</view>
+    <button class="btn-submit" bindtap="onSubmit" loading="{{submitting}}"><view class="btn-submit-label">发布活动</view></button>
+  </view>
+</view>

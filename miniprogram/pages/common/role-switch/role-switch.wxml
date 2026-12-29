@@ -1,0 +1,45 @@
+<!-- pages/common/role-switch/role-switch.wxml -->
+<view class="page-container">
+  <view class="hint">演示模式 · 仅 mock 生效，切到真实后端后以云端角色为准</view>
+
+  <view class="card">
+    <view class="card-title">当前角色</view>
+    <view class="seg">
+      <view class="seg-item {{role === 'manager' ? 'seg-active' : ''}}" data-role="manager" bindtap="onRoleChange">管理者</view>
+      <view class="seg-item {{role === 'volunteer' ? 'seg-active' : ''}}" data-role="volunteer" bindtap="onRoleChange">志愿者</view>
+    </view>
+    <view class="seg-desc" wx:if="{{role === 'manager'}}">管理者可看全部活动、进入报名确认与录用建议</view>
+    <view class="seg-desc" wx:else>志愿者只看参与的活动，走接龙报名流程</view>
+  </view>
+
+  <view class="card">
+    <view class="card-title">演示志愿者身份</view>
+    <view class="user-chips">
+      <view
+        class="user-chip {{openid === item.openid ? 'user-chip-active' : ''}}"
+        wx:for="{{demoUsers}}"
+        wx:key="openid"
+        data-openid="{{item.openid}}"
+        bindtap="onUserTap"
+      >{{item.name}} · {{item.attended}} 次</view>
+    </view>
+    <view class="seg-desc">回首页后，地球卡上的参与数按该身份的签到记录变化</view>
+  </view>
+
+  <view class="card">
+    <view class="card-title">AI 降级演示</view>
+    <view class="switch-row">
+      <view class="switch-label">
+        <view class="switch-name">模拟 LLM 超时</view>
+        <view class="switch-desc">开启后录用建议走 fallback，展示降级横幅</view>
+      </view>
+      <switch checked="{{simulateTimeout}}" bindchange="onTimeoutToggle" color="#2F9E8F" />
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="card-title">演示数据</view>
+    <button class="btn-reset" bindtap="resetDemo">重置为初始状态</button>
+  </view>
+
+</view>

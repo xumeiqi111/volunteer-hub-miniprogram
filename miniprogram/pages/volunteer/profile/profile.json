@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "我的信息",
+  "usingComponents": {
+    "tag-picker": "../../../components/tag-picker/tag-picker",
+    "skeleton": "../../../components/skeleton/skeleton"
+  }
+}

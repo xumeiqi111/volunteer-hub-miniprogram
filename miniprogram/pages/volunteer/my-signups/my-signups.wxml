@@ -1,0 +1,83 @@
+<!-- pages/volunteer/my-signups/my-signups.wxml · 定稿-我的接龙（三分组：待录用/已录用/已签到） -->
+<view class="page-container">
+  <view class="deco-layer" aria-hidden="true"><image class="deco-footer" src="/assets/deco/deco-my-signups-footer-clean.jpg" mode="widthFix" /></view>
+  <view class="content-layer">
+    <image class="hero-art" src="/assets/deco/hero-my-signups-clean.jpg" mode="widthFix" aria-hidden="true" />
+
+    <!-- 三个分组筛选：常驻渲染，任何状态下都可点 -->
+    <view class="filters">
+      <view
+        class="filter {{filter === item ? 'filter-on' : ''}}"
+        wx:for="{{filters}}"
+        wx:key="*this"
+        data-filter="{{item}}"
+        hover-class="press"
+        bindtap="onFilterTap"
+      >{{item}} {{counts[item]}}</view>
+    </view>
+
+    <view class="state-box" wx:if="{{pageState === 'loading'}}">加载中…</view>
+    <view class="state-box" wx:elif="{{pageState === 'error'}}">
+      <view>加载失败</view>
+      <view class="retry-btn" bindtap="onRetry">重试</view>
+    </view>
+    <block wx:else>
+      <empty-state
+        wx:if="{{showList.length === 0}}"
+        title="{{emptyText.title}}"
+        desc="{{emptyText.desc}}"
+        btnText="去找活动"
+        bind:action="goHome"
+      />
+      <view class="list-wrap" wx:else>
+        <!-- 待录用 / 已录用：报名卡片 -->
+        <block wx:for="{{showList}}" wx:key="cardId">
+        <view
+          class="signup-card"
+          wx:if="{{item.kind === 'signup'}}"
+          data-cardid="{{item.cardId}}"
+          hover-class="press"
+          bindtap="goDetail"
+        >
+          <view class="card-head">
+            <view class="ch-title">{{item.title}}</view>
+            <view class="ch-leaf {{item.viewStatus === '已录用' ? 'leaf-hired' : ''}}">{{item.viewStatus}}</view>
+          </view>
+          <view class="card-time">▣ {{item.time}}<block wx:if="{{item.location}}"> · {{item.location}}</block></view>
+          <view class="card-tags">
+            <view class="tag" wx:for="{{item.requirements.requiredTags}}" wx:for-item="tag" wx:key="*this">{{tag}}</view>
+          </view>
+          <view class="card-body">
+            <view class="card-intro">{{item.intro}}</view>
+            <image class="card-illu" src="{{item.id === '1' ? '/assets/illu/illu-signup-bags.jpg' : (item.id === '2' ? '/assets/illu/illu-signup-books.jpg' : '/assets/illu/illu-books-stack.png')}}" mode="widthFix" aria-hidden="true" />
+          </view>
+          <view class="card-foot">
+            <view class="auth-pill {{item.authGranted ? 'auth-on' : 'auth-off'}}">{{item.authGranted ? '♪ 提醒已开启' : '♪ 提醒未开启'}}</view>
+            <view class="modify">查看 ›</view>
+          </view>
+        </view>
+
+        <!-- 已签到：历史签到卡片，数量与首页树苗数同源 -->
+        <view
+          class="signup-card attended-card"
+          wx:if="{{item.kind === 'attended'}}"
+          data-cardid="{{item.cardId}}"
+          hover-class="press"
+          bindtap="goDetail"
+        >
+          <view class="card-head">
+            <view class="ch-title">{{item.title}}</view>
+            <view class="ch-leaf leaf-hired">已签到</view>
+          </view>
+          <view class="card-time">▣ {{item.dateLabel}} · {{item.location}}</view>
+          <view class="card-foot attended-foot">
+            <view class="auth-pill auth-on">✓ 累计 {{item.hours}} 小时</view>
+            <view class="attended-mark">善意已种下 · {{item.activityId}}</view>
+          </view>
+        </view>
+        </block>
+      </view>
+    </block>
+    <view class="slogan">— 让善意生长在每一个日常 —</view>
+  </view>
+</view>

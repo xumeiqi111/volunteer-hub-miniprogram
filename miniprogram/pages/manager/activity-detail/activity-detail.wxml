@@ -1,0 +1,124 @@
+<!-- pages/manager/activity-detail/activity-detail.wxml · 接龙管理 v3（切图去烧字 · 数据全动态） -->
+<view class="page-container">
+  <!-- 装饰层：底部草丛固定视口，已去掉烧进去的按钮 -->
+  <view class="deco-layer" aria-hidden="true">
+    <image class="deco-footer" src="/assets/deco/deco-detail-footer-clean.jpg" mode="widthFix" />
+  </view>
+
+  <view class="content-layer">
+    <!-- 顶部场景：干净切图（竹叶/飞鸟/草帽保留），标题与副标题由活动数据渲染 -->
+    <view class="hero-wrap">
+      <image class="hero-art" src="/assets/deco/hero-detail-top-clean.jpg" mode="widthFix" aria-hidden="true" />
+      <view class="hero-copy">
+        <view class="hero-title">{{activity.title || '志愿活动'}}</view>
+        <view class="hero-meta" wx:if="{{activity.dateLabel || activity.locationLabel}}">
+          <view class="hero-meta-row"><text class="hm-key">日期</text><text>{{activity.dateLabel}}</text></view>
+          <view class="hero-meta-row"><text class="hm-key">时间</text><text>{{activity.timeRangeLabel}}</text></view>
+          <view class="hero-meta-row"><text class="hm-key">地点</text><text>{{activity.locationLabel}}</text></view>
+        </view>
+      </view>
+    </view>
+
+    <view class="skeleton-card" wx:if="{{pageState === 'loading'}}">
+      <view class="sk-line"></view><view class="sk-line short"></view><view class="sk-line"></view>
+    </view>
+    <view class="err-box" wx:elif="{{pageState === 'error'}}">
+      <view class="err-title">加载失败，请重试</view>
+      <view class="err-retry" hover-class="press" bindtap="fetchData">重试</view>
+    </view>
+
+    <block wx:else>
+      <!-- 名额情况：年轮与进度都按「已录用 ÷ 容量」，不再写死 -->
+      <view class="quota-card">
+        <view class="qc-head">
+          <view class="qc-title">
+            <view class="qc-leaf ico-leaf-sm"></view>
+            <text>名额情况</text>
+          </view>
+          <view class="qc-more" hover-class="press" bindtap="onMoreTap" aria-label="更多操作">···</view>
+        </view>
+
+        <view class="qc-body">
+          <view class="ring-wrap">
+            <image class="ring-art" src="/assets/deco/quota-ring-clean.jpg" mode="widthFix" aria-hidden="true" />
+            <view class="ring-num">
+              <text class="rn-value">{{hiredCount}}</text><text class="rn-sep">/</text><text class="rn-total">{{activity.capacity}}</text>
+            </view>
+            <view class="ring-remain">还剩 <text class="rr-num">{{remaining}}</text> 个名额</view>
+          </view>
+
+          <view class="qc-side">
+            <view class="qs-label">已录用名额</view>
+            <view class="qs-count">
+              <text class="qsc-now">{{hiredCount}}</text><text class="qsc-sep"> / </text><text class="qsc-total">{{activity.capacity}}</text>
+            </view>
+            <view class="qs-track"><view class="qs-fill" style="width: {{progress}}%"></view></view>
+            <view class="qs-full" wx:if="{{isFull}}">名额已满，报名已停止</view>
+            <image class="qs-grass" src="/assets/deco/quota-grass-clean.jpg" mode="widthFix" aria-hidden="true" />
+          </view>
+        </view>
+
+        <!-- 两项统计：已接龙（申请总数） / 已录用（占位数）；待确认、待补录已移除 -->
+        <view class="qc-stats">
+          <view class="stat">
+            <view class="st-num">{{appliedCount}}</view>
+            <view class="st-label">已接龙</view>
+          </view>
+          <view class="stat">
+            <view class="st-num">{{hiredCount}}</view>
+            <view class="st-label">已录用</view>
+          </view>
+        </view>
+      </view>
+
+      <!-- 接龙名单：每条独立白卡，状态由 applyState 驱动 -->
+      <view class="list-wrap">
+        <view
+          class="signup-row"
+          wx:for="{{signups}}"
+          wx:key="signupId"
+          data-index="{{index}}"
+          hover-class="row-hover"
+          bindtap="onRowTap"
+        >
+          <image class="row-ring" src="{{item.applyState === '已录用' ? '/assets/illu/illu-ring-green.png' : '/assets/illu/illu-ring-orange.png'}}" mode="widthFix" aria-hidden="true" />
+          <image class="row-avatar" src="{{item.avatar}}" mode="aspectFill" aria-hidden="true" />
+          <view class="row-info">
+            <view class="row-name">{{item.name}}</view>
+            <view class="row-tags">
+              <view class="tag-pill" wx:for="{{item.tags}}" wx:for-item="tag" wx:key="*this">
+                <view class="tag-ico {{tag === '整理' ? 'ico-box' : (tag === '陪伴' ? 'ico-heart' : 'ico-leaf')}}"></view>{{tag}}
+              </view>
+            </view>
+          </view>
+          <view class="status-pill {{item.applyState === '已录用' ? 'st-done' : 'st-pending'}}">
+            {{item.stateText}}<text class="st-mark">{{item.applyState === '已录用' ? '✓' : '·'}}</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- 底部双按钮：只保留这一组真实按钮，烧在装饰图里的已删除 -->
+      <view class="bottom-actions">
+        <button class="ba-share" open-type="share" hover-class="none">分享活动</button>
+        <view class="ba-close" hover-class="press" bindtap="closeActivity">关闭接龙</view>
+      </view>
+    </block>
+  </view>
+
+  <view class="detail-mask" wx:if="{{showDetail}}" bindtap="closeDetail" catchtouchmove="noop"></view>
+  <view class="detail-sheet {{showDetail ? 'sheet-show' : ''}}" wx:if="{{showDetail}}" catchtouchmove="noop">
+    <view class="sheet-handle"></view>
+    <block wx:if="{{detailRow}}">
+      <view class="sheet-name">{{detailRow.name}}</view>
+      <view class="sheet-tags">
+        <view class="sheet-tag" wx:for="{{detailRow.tags}}" wx:key="*this">{{item}}</view>
+      </view>
+      <view class="sheet-label">一句话自述</view>
+      <view class="sheet-intro">{{detailRow.selfIntro || '未填写'}}</view>
+      <view class="sheet-label">报名状态</view>
+      <view class="sheet-status">{{detailRow.stateText || '待录用'}}</view>
+      <view class="sheet-cancel" wx:if="{{detailRow.applyState === '已录用'}}" data-id="{{detailRow.signupId}}" bindtap="cancelHire">取消录用</view>
+    </block>
+    <view class="sheet-close" hover-class="press" bindtap="closeDetail">关闭</view>
+  </view>
+</view>

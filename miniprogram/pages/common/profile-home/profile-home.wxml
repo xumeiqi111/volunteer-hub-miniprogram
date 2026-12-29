@@ -1,0 +1,96 @@
+<!-- pages/common/profile-home/profile-home.wxml · 定稿-我的-管理委员 v2 还原 -->
+<!-- 逻辑层冻结：身份卡/概览/菜单/退出登录全部为真实控件，无烧字假按钮；数字全部来自 api.call -->
+<view class="page-container" style="padding-top: {{statusBarHeight}}px">
+  <view class="deco-layer" aria-hidden="true">
+    <image class="deco-side" src="/assets/deco/deco-plants-side.png" mode="widthFix" />
+  </view>
+
+  <view class="content-layer">
+    <view class="hero-wrap">
+      <!-- 顶部区（书法标题/副标题/年轮徽章/竹叶/远山）直接从设计稿裁切，字体/大小/位置 100% 还原 -->
+      <image class="hero-art" src="/assets/deco/hero-profile-home-v3.jpg" mode="widthFix" aria-hidden="true" />
+    </view>
+
+    <skeleton wx:if="{{pageState === 'loading'}}" />
+
+    <view class="err-box" wx:elif="{{pageState === 'error'}}">
+      <view class="err-title">信息加载失败</view>
+      <view class="err-desc">网络好像开了小差，请稍后再试</view>
+      <view class="retry" hover-class="press" bindtap="retry">重新加载</view>
+    </view>
+
+    <block wx:else>
+      <!-- 身份卡 -->
+      <view class="card identity-card">
+        <view class="id-top">
+          <!-- 头像可点击上传；外圈为设计稿圆形边框，默认嫩芽小人头像居中于圈内，无花环 -->
+          <view class="avatar-wrap" hover-class="press" bindtap="onChangeAvatar">
+            <image class="avatar-img" src="{{avatarUrl}}" mode="aspectFit" />
+            <view class="avatar-cam" aria-hidden="true">✎</view>
+          </view>
+          <view class="id-info">
+            <view class="id-name">{{profileName}}</view>
+            <view class="role-badge">{{roleText}}</view>
+            <view class="id-phone">{{maskedPhone}}</view>
+          </view>
+        </view>
+        <view class="id-progress">
+          <view class="progress-track"><view class="progress-fill" style="width: {{completion}}%"></view></view>
+          <view class="progress-label">资料完整度 {{completion}}%</view>
+        </view>
+      </view>
+
+      <!-- 概览：管理者=本人创建活动数；志愿者=已签到次数；插画按设计稿分角色 -->
+      <view class="card overview-card">
+        <view class="ov-info">
+          <view class="ov-num">{{statsNum}}</view>
+          <view class="ov-label">{{statsLabel}}</view>
+        </view>
+        <image class="ov-art {{isManager ? 'ov-art-manager' : 'ov-art-volunteer'}}" src="{{isManager ? '/assets/illu/ov-plant-manager-v2.jpg' : '/assets/illu/ov-plant-volunteer-v2.jpg'}}" mode="widthFix" aria-hidden="true" />
+      </view>
+
+      <!-- 菜单：按设计稿分角色；全部真实 bindtap，箭头为文字符号非烧图 -->
+      <view class="card menu-card">
+        <!-- 志愿者：我的接龙 / 我的档案 / 隐私协议 / 关于与版本（4 项，设计稿无演示角色切换） -->
+        <block wx:if="{{!isManager}}">
+          <view class="menu-row" hover-class="press" bindtap="goSignups">
+            <view class="menu-ico ico-check"></view><text class="menu-label">我的接龙</text><text class="menu-arrow">›</text>
+          </view>
+          <view class="menu-row" hover-class="press" bindtap="goProfile">
+            <view class="menu-ico ico-user"></view><text class="menu-label">我的档案</text><text class="menu-arrow">›</text>
+          </view>
+          <view class="menu-row" hover-class="press" bindtap="goPrivacy">
+            <view class="menu-ico ico-shield"></view><text class="menu-label">隐私协议</text><text class="menu-arrow">›</text>
+          </view>
+          <view class="menu-row" hover-class="press" bindtap="goAbout">
+            <view class="menu-ico ico-info"></view><text class="menu-label">关于与版本</text><text class="menu-arrow">›</text>
+          </view>
+        </block>
+        <!-- 管理委员：我的档案 / 活动管理 / 隐私协议 / 演示角色切换 / 关于与版本（5 项） -->
+        <block wx:else>
+          <view class="menu-row" hover-class="press" bindtap="goProfile">
+            <view class="menu-ico ico-user"></view><text class="menu-label">我的档案</text><text class="menu-arrow">›</text>
+          </view>
+          <view class="menu-row" hover-class="press" bindtap="goActivityManage">
+            <view class="menu-ico ico-list"></view><text class="menu-label">活动管理</text><text class="menu-arrow">›</text>
+          </view>
+          <view class="menu-row" hover-class="press" bindtap="goPrivacy">
+            <view class="menu-ico ico-shield"></view><text class="menu-label">隐私协议</text><text class="menu-arrow">›</text>
+          </view>
+          <view class="menu-row" hover-class="press" bindtap="goRoleSwitch">
+            <view class="menu-ico ico-switch"></view><text class="menu-label">演示角色切换</text><text class="menu-arrow">›</text>
+          </view>
+          <view class="menu-row" hover-class="press" bindtap="goAbout">
+            <view class="menu-ico ico-info"></view><text class="menu-label">关于与版本</text><text class="menu-arrow">›</text>
+          </view>
+        </block>
+      </view>
+
+      <!-- 退出登录：危险色次按钮；⟳ 为文字符号非烧图，真实二次确认 -->
+      <view class="logout-btn" hover-class="press" bindtap="onLogout"><text class="logout-ico">⟳</text>退出登录</view>
+    </block>
+  </view>
+
+  <!-- 头像压缩用隐藏画布（离屏，不占位） -->
+  <canvas type="2d" id="avatarCanvas" style="position:fixed;left:-9999px;top:-9999px;width:240px;height:240px;" />
+</view>

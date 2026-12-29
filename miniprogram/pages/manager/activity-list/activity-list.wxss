@@ -1,0 +1,158 @@
+/* pages/manager/activity-list/activity-list.wxss · Heart to Heart 视觉层 v2（按定稿还原 · 逻辑层冻结） */
+
+.page-container {
+  position: relative;
+  min-height: 100vh;
+  background: var(--color-bg);
+  overflow: hidden;
+  padding-bottom: calc(150rpx + env(safe-area-inset-bottom));
+}
+
+/* ===== 装饰层：顶部绿叶 + 底部草丛固定视口 ===== */
+.deco-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+}
+.deco-top { position: absolute; top: 0; left: 0; width: 100%; opacity: .85; pointer-events: none; }
+.deco-side { position: absolute; bottom: 0; left: 0; width: 100%; opacity: .92; pointer-events: none; }
+
+/* ===== 内容层：z-index 10 ===== */
+.content-layer { position: relative; z-index: 10; }
+
+/* ===== 顶部书法标题：设计稿整图，风格与「报名确认」同源 ===== */
+.hero-title-wrap { position: relative; }
+.hero-title-art { display: block; width: 100%; pointer-events: none; }
+/* 动态问候语：叠在原图「下午好,」擦除区（原图 750×259 中 x≈67-257 / y≈68-111，按 750rpx 等比映射） */
+.hero-greeting {
+  position: absolute; left: 8.9%; top: 26%;
+  font-size: 60rpx; font-weight: 700; color: #2E4A3D;
+  font-family: "STKaiti", "KaiTi", "楷体", serif;
+  letter-spacing: 2rpx; line-height: 1; pointer-events: none;
+}
+
+/* 演示入口：标题图下方一行 */
+.hero-tools { display: flex; align-items: center; justify-content: space-between; padding: 0 var(--space-md) var(--space-sm); }
+.role-chip {
+  font-size: 24rpx; color: var(--color-primary-dark); background: var(--color-primary-weak);
+  padding: 12rpx 22rpx; border-radius: var(--radius-pill);
+}
+.profile-chip {
+  font-size: 24rpx; color: var(--color-text-2); background: var(--color-card);
+  padding: 12rpx 22rpx; border-radius: var(--radius-pill);
+  border: 1rpx solid var(--color-line); box-shadow: var(--shadow-card-soft);
+}
+
+/* ===== 主视觉地球场景卡：整幅场景图，圆角裁切 + 柔和阴影 ===== */
+.earth-card {
+  position: relative;
+  margin: 0 var(--space-md) var(--space-md);
+  border-radius: var(--radius-card-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-card-soft);
+  border: 1rpx solid var(--color-line);
+}
+.earth-art { display: block; width: 100%; pointer-events: none; }
+/* 动态参与数：精确落在原「12」区域，继承字体样式给 count-up（组件内 font-size/weight 均为 inherit） */
+.earth-stat {
+  position: absolute;
+  left: 8.5%; top: 26%;
+  width: 20%; height: 26%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 96rpx; font-weight: 700; line-height: 1;
+  color: #1F5B3D; letter-spacing: 2rpx;
+  pointer-events: none;
+}
+
+/* ===== 筛选 chip ===== */
+.filter-bar { display: flex; white-space: nowrap; padding: var(--space-xs) var(--space-md) var(--space-sm); }
+.filter-chip {
+  display: inline-block; padding: 14rpx 30rpx; margin-right: 14rpx;
+  font-size: 27rpx; color: var(--color-text-2); background: var(--color-card);
+  border: 1rpx solid var(--color-line); border-radius: var(--radius-pill);
+  box-shadow: var(--shadow-card-soft); transition: all 150ms;
+}
+.filter-active { color: #fff; background: var(--color-primary); border-color: var(--color-primary); font-weight: 600; }
+.filter-active .filter-count { color: rgba(255, 255, 255, .85); }
+.filter-count { font-size: 22rpx; margin-left: 8rpx; opacity: .8; font-variant-numeric: tabular-nums; }
+
+/* 状态告知：confirm 同源白卡 */
+.status-notice { background: var(--color-card); border-color: var(--color-line); box-shadow: var(--shadow-card-soft); }
+
+/* ===== 活动卡片：还原设计稿（年轮徽章 + 标题 + 右侧插画 + 进度条） ===== */
+.list-wrap { padding: 0 var(--space-md); }
+.activity-card {
+  background: var(--color-card);
+  border-radius: var(--radius-card-lg);
+  padding: 28rpx 28rpx 24rpx;
+  margin-bottom: 20rpx;
+  box-shadow: var(--shadow-card-soft);
+  border: 1rpx solid var(--color-line);
+  transition: opacity 150ms, transform 150ms;
+}
+.card-hover { opacity: .72; transform: scale(.992); }
+
+.ac-top { display: flex; align-items: center; }
+.ac-ring { width: 72rpx; height: 72rpx; flex-shrink: 0; margin-right: 18rpx; }
+.ac-info { flex: 1; min-width: 0; }
+.ac-head { display: flex; align-items: flex-start; justify-content: space-between; }
+.title {
+  font-size: 31rpx; font-weight: 600; line-height: 1.35; color: var(--color-text-1);
+  flex: 1; padding-right: 12rpx;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.status { font-size: 21rpx; font-weight: 600; padding: 6rpx 16rpx; border-radius: var(--radius-pill); flex-shrink: 0; }
+.status-ing { background: var(--color-primary-weak); color: var(--color-primary-dark); }
+.status-full { background: var(--color-danger-weak); color: var(--color-danger); }
+.status-end { background: var(--color-line); color: var(--color-text-3); }
+
+/* v1.7 方案 C：描边 + 状态胶囊 + 轻投影，完全由 applyState 驱动，长按不改样式 */
+.activity-card.card-hired { border: 2rpx solid var(--color-primary-border); box-shadow: var(--shadow-card-soft); }
+.activity-card.card-pending { border: 2rpx solid var(--color-primary-weak); box-shadow: var(--shadow-card-soft); }
+.status-hired { background: var(--color-primary); color: var(--color-card); }
+.status-pending { background: var(--color-primary-weak); color: var(--color-primary-dark); }
+/* 结束态：两角色均降透明度并沉底（列表排序在 JS 层完成） */
+.activity-card.card-ended { opacity: .55; }
+.activity-card.card-ended.card-hover { opacity: .45; }
+
+.ac-time { display: inline-flex; align-items: center; margin-top: 12rpx; font-size: 24rpx; color: var(--color-text-2); }
+.meta-icon { position: relative; width: 22rpx; height: 22rpx; margin-right: 8rpx; flex-shrink: 0; }
+.ico-time { border: 2rpx solid var(--color-primary); border-radius: 50%; }
+.ico-time::after {
+  content: ''; position: absolute; left: 8rpx; top: 2rpx;
+  width: 2rpx; height: 7rpx; background: var(--color-primary); border-radius: 2rpx;
+}
+
+.ac-illu { width: 150rpx; height: 112rpx; flex-shrink: 0; margin-left: 8rpx; }
+
+/* 报名进度：年轮进度环 + 绿色进度条 */
+.ac-progress { display: flex; align-items: center; margin-top: 22rpx; }
+.pr-ring {
+  width: 76rpx; height: 76rpx; flex-shrink: 0; margin-right: 20rpx;
+  border: 5rpx solid var(--color-primary-weak);
+  border-top-color: var(--color-primary); border-left-color: var(--color-primary);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 19rpx; font-weight: 600; color: var(--color-primary-dark);
+  font-variant-numeric: tabular-nums;
+  box-sizing: border-box;
+  background: var(--color-card);
+}
+.pr-track { flex: 1; height: 12rpx; background: #EDF2EE; border-radius: var(--radius-pill); overflow: hidden; }
+.pr-fill {
+  height: 100%; border-radius: var(--radius-pill);
+  background: linear-gradient(90deg, #8FD0A4, var(--color-primary));
+  transition: width 400ms ease-out;
+}
+
+/* 管理者快捷入口 */
+.card-actions { display: flex; gap: var(--space-sm); margin-top: 22rpx; border-top: 1rpx solid var(--color-line); padding-top: 20rpx; }
+.mini-btn {
+  flex: 1; text-align: center; padding: 14rpx 0;
+  font-size: 25rpx; font-weight: 600;
+  color: var(--color-primary-dark); background: var(--color-primary-soft);
+  border-radius: var(--radius-sm);
+}
+.footer-tip { text-align: center; font-size: 23rpx; color: var(--color-text-3); margin-top: 40rpx; }

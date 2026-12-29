@@ -1,0 +1,143 @@
+<!-- pages/manager/activity-list/activity-list.wxml · Heart to Heart 视觉层 v2（按定稿还原 · 逻辑层冻结） -->
+<view class="page-container">
+  <!-- 装饰层：顶部绿叶 + 底部草丛，fixed + pointer-events:none，绝不拦截卡片点击 -->
+  <view class="deco-layer" aria-hidden="true">
+    <image class="deco-top" src="/assets/deco/deco-plants-top.png" mode="widthFix" />
+    <image class="deco-side" src="/assets/deco/deco-plants-side.png" mode="widthFix" />
+  </view>
+
+  <!-- 内容层：z-index 10，浮在装饰图之上 -->
+  <view class="content-layer">
+    <!-- 顶部书法标题：整图裁切（已擦除静态问候语，「志愿伙伴」书法字与装饰原样保留） -->
+    <view class="hero-title-wrap">
+      <image class="hero-title-art" src="/assets/deco/hero-home-title-clean.jpg" mode="widthFix" aria-hidden="true" />
+      <!-- 问候语随时间动态渲染：上午好/下午好/晚上好，深夜归「你好」 -->
+      <text class="hero-greeting">{{greeting}}，</text>
+    </view>
+
+    <!-- 演示入口：我的信息 / 角色切换 -->
+    <view class="hero-tools">
+      <view class="profile-chip" hover-class="press" bindtap="goProfile">我的信息</view>
+      <view class="role-chip" bindtap="goRoleSwitch">
+        {{role === 'manager' ? '管理者' : '志愿者'}} · 演示设置 ›
+      </view>
+    </view>
+
+    <!-- 主视觉地球场景卡：擦掉原图静态「12」后叠加动态数字，文案/插画/下划线原样保留 -->
+    <view class="earth-card">
+      <image class="earth-art" src="/assets/deco/hero-earth-scene-clean.jpg" mode="widthFix" aria-hidden="true" />
+      <view class="earth-stat" aria-hidden="true">
+        <count-up value="{{serviceCount}}" duration="{{900}}" />
+      </view>
+    </view>
+
+    <!-- 骨架屏 -->
+    <skeleton wx:if="{{pageState === 'loading'}}" />
+
+    <!-- 错误态 -->
+    <empty-state
+      wx:elif="{{pageState === 'error'}}"
+      title="加载失败"
+      desc="{{errorMsg}}"
+      btnText="重新加载"
+      bindaction="fetchList"
+    />
+
+    <!-- 空态：管理者引导创建，志愿者引导去报名 -->
+    <empty-state
+      wx:elif="{{pageState === 'empty' && role === 'manager'}}"
+      title="还没有活动"
+      desc="发布你的第一个志愿活动吧"
+      btnText="创建活动"
+      bindaction="onCreate"
+    />
+    <empty-state
+      wx:elif="{{pageState === 'empty'}}"
+      title="还没有参与的活动"
+      desc="去看看有哪些活动可以报名"
+      btnText="浏览活动"
+      bindaction="goBrowse"
+    />
+
+    <!-- 正常 / 降级态 -->
+    <block wx:else>
+      <!-- 状态筛选 chip（选中态 + 数量角标） -->
+      <scroll-view class="filter-bar" scroll-x>
+        <view
+          class="filter-chip {{activeFilter === item ? 'filter-active' : ''}}"
+          wx:for="{{filters}}"
+          wx:key="*this"
+          data-filter="{{item}}"
+          bindtap="onFilterTap"
+        >{{item}}<text class="filter-count">{{filterCounts[item] || 0}}</text></view>
+      </scroll-view>
+
+      <!-- 报名进度提醒：仅管理者可见 -->
+      <view class="status-notice status-plain" wx:if="{{degradedCount > 0 && role === 'manager'}}">
+        <view class="sn-track"><view class="sn-fill"></view></view>
+        <view class="sn-body">
+          <view class="sn-icon" aria-hidden="true"><view class="sn-dot"></view></view>
+          <view class="sn-copy">
+            <view class="sn-label">报名进度提醒</view>
+            <view class="sn-desc">有 {{degradedCount}} 个活动报名已满 90%，建议尽快确认名单</view>
+          </view>
+        </view>
+      </view>
+
+      <view class="list-wrap">
+        <view
+          class="activity-card {{item.cardClass}}"
+          wx:for="{{showList}}"
+          wx:key="id"
+          bindtap="onCardTap"
+          bindlongpress="onLongPress"
+          data-id="{{item.id}}"
+          data-title="{{item.title}}"
+          data-state="{{item.displayState}}"
+          data-ended="{{item.ended}}"
+          data-signup-id="{{item.mySignupId}}"
+          hover-class="card-hover"
+        >
+          <view class="ac-top">
+            <!-- 年轮徽章：按状态切色 -->
+            <image
+              class="ac-ring"
+              src="{{item.status === '已满' ? '/assets/illu/illu-ring-warm.png' : '/assets/illu/illu-ring-green.png'}}"
+              mode="widthFix"
+              aria-hidden="true"
+            />
+            <view class="ac-info">
+              <view class="ac-head">
+                <text class="title">{{item.title}}</text>
+                <text class="status {{item.statusClass}}">{{item.stateLabel}}</text>
+              </view>
+              <view class="ac-time"><view class="meta-icon ico-time"></view><text>{{item.timeLabel || item.time}}</text></view>
+            </view>
+            <!-- 右侧插画：按活动 id 映射设计稿三张切图（1 扫帚 / 2 书堆 / 3 指示牌，与进度数字同卡对应） -->
+            <image
+              class="ac-illu"
+              src="{{item.id === '1' ? '/assets/illu/illu-broom-bag.png' : (item.id === '2' ? '/assets/illu/illu-books-stack.png' : '/assets/illu/illu-sign-arrow.png')}}"
+              mode="widthFix"
+              aria-hidden="true"
+            />
+          </view>
+
+          <!-- 报名进度：年轮进度环 + 绿色进度条 -->
+          <view class="ac-progress">
+            <view class="pr-ring">{{item.signupCount}}/{{item.capacity}}</view>
+            <view class="pr-track">
+              <view class="pr-fill" style="width: {{item.progress}}%"></view>
+            </view>
+          </view>
+
+          <!-- 管理者快捷入口 -->
+          <view class="card-actions" wx:if="{{role === 'manager'}}" catchtap="noop">
+            <view class="mini-btn" data-id="{{item.id}}" bindtap="goConfirm">报名确认</view>
+            <view class="mini-btn" data-id="{{item.id}}" bindtap="goAttendance">考勤看板</view>
+          </view>
+        </view>
+      </view>
+      <view class="footer-tip">长按卡片可进行快捷操作</view>
+    </block>
+  </view>
+</view>
