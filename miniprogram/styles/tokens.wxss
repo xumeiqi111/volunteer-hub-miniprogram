@@ -1,0 +1,56 @@
+/* ============================================
+   志愿智枢 · 设计令牌（定稿草木绿水彩风）
+   原则：低饱和草木绿 + 中性灰阶 + 克制阴影，去 AI 味
+   颜色 / 圆角 / 阴影 / 间距只在此处收口，页面用 var() 引用，不再内联覆盖
+   ============================================ */
+page {
+  /* 主色族：草木绿 */
+  --color-primary: #43A568;          /* 主色：草木绿（按钮/选中 chip/进度） */
+  --color-primary-dark: #388A55;    /* 深主色：按压态 / 强调文字 */
+  --color-primary-weak: #E7F4EA;    /* 浅主色：标签底 / 选中态 */
+  --color-primary-soft: #F2FAF4;    /* 更浅：大面积输入底 / 信息块 */
+  --color-primary-border: #BFE3DC;  /* 主色描边（保留备用） */
+
+  /* 辅助暖色：琥珀，仅用于提示 / 满员 / 待办 */
+  --color-accent: #C9852E;
+  --color-accent-weak: #FFF3E2;
+  --color-warm: #C9852E;            /* 兼容别名，等同 --color-accent */
+  --color-warm-weak: #FFF3E2;        /* 兼容别名，等同 --color-accent-weak */
+
+  /* 危险 / 成功 */
+  --color-danger: #C2594E;           /* 砖红：危险操作（非荧光红） */
+  --color-danger-weak: #FBEDEB;
+  --color-success: #43A568;
+
+  /* 中性灰阶：带极淡绿调，避免死黑死白 */
+  --color-text-1: #254D36;          /* 主文字：深墨绿 */
+  --color-text-2: #5A6B68;          /* 次文字：灰绿 */
+  --color-text-3: #94A69A;          /* 辅助文字 */
+  --color-line: #E3EDE5;             /* 分隔线 */
+  --color-line-strong: #D8E2DF;
+  --color-bg: #F6FAF3;               /* 页面背景：极淡雾绿 */
+  /* 顶缘渐隐遮罩两端（同色不透明→透明）：完整色值放令牌，页面只引用变量，兼容旧版 X5 内核 */
+  --color-fade-solid: rgba(246, 250, 243, 1);
+  --color-fade-clear: rgba(246, 250, 243, 0);
+  --color-card: #FFFFFF;
+
+  /* 圆角：克制，不用超大圆角 */
+  --radius-sm: 8rpx;
+  --radius-card: 16rpx;
+  --radius-card-lg: 24rpx;
+  --radius-pill: 999rpx;
+
+  /* 阴影：柔和、低透明度、带绿调 */
+  --shadow-card: 0 2rpx 12rpx rgba(31, 74, 68, .05);
+  --shadow-card-soft: 0 8rpx 24rpx rgba(76, 175, 109, .08);
+  --shadow-raised: 0 8rpx 28rpx rgba(31, 74, 68, .10);
+
+  /* 间距节奏 */
+  --space-xs: 8rpx;
+  --space-sm: 16rpx;
+  --space-md: 24rpx;
+  --space-lg: 32rpx;
+
+  /* 通用按压反馈 */
+  --press-opacity: 0.82;
+}
